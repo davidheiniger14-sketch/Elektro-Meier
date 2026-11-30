@@ -240,7 +240,12 @@
       var header = document.querySelector('header');
       var offset = (header ? header.getBoundingClientRect().bottom : 0) + 20;
       var y = card.getBoundingClientRect().top + window.pageYOffset - offset;
-      window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion ? 'auto' : 'smooth' });
+      y = Math.max(0, y);
+      if ('scrollBehavior' in document.documentElement.style && !reduceMotion) {
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      } else {
+        window.scrollTo(0, y);
+      }
     });
   }
 
