@@ -191,6 +191,15 @@
     }
 
     document.querySelectorAll('.ref-card').forEach(function (card) {
+      var hasContent = (card.getAttribute('data-bilder') || '').trim() || (card.getAttribute('data-text') || '').trim();
+      if (!hasContent) {
+        // Noch keine Bilder/Beschreibung hinterlegt: Karte bleibt eine normale Kachel
+        card.disabled = true;
+        card.classList.add('cursor-default');
+        var icon = card.querySelector('[data-lucide="images"], svg.lucide-images');
+        if (icon) icon.remove();
+        return;
+      }
       card.addEventListener('click', function () { openModal(card); });
     });
     closeBtn.addEventListener('click', closeModal);
