@@ -233,6 +233,17 @@
     }
   }
 
+  // Geöffnete Karte in den Blick holen (erst nach dem Umbau des Layouts)
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function focusJob(card) {
+    window.requestAnimationFrame(function () {
+      var header = document.querySelector('header');
+      var offset = (header ? header.getBoundingClientRect().bottom : 0) + 20;
+      var y = card.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+
   var jobCards = Array.prototype.slice.call(document.querySelectorAll('.job-card'));
   jobCards.forEach(function (card) {
     card.addEventListener('click', function (e) {
@@ -241,6 +252,7 @@
       var open = card.querySelector('.job-details').classList.contains('hidden');
       jobCards.forEach(function (other) { if (other !== card) setJob(other, false); });
       setJob(card, open);
+      if (open) focusJob(card);
     });
   });
 
@@ -249,6 +261,7 @@
     var target = window.location.hash && document.getElementById(window.location.hash.slice(1));
     if (target && target.classList.contains('job-card')) {
       jobCards.forEach(function (other) { setJob(other, other === target); });
+      focusJob(target);
     }
   }
   window.addEventListener('hashchange', openFromHash);
