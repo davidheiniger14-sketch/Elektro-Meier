@@ -4,6 +4,10 @@
 (function () {
   'use strict';
 
+  // VORSCHAU = true: Referenzen ohne Bilder/Text sind trotzdem anklickbar und zeigen Platzhalter,
+  // damit der Kunde die Struktur sieht. Vor dem echten Start auf false setzen.
+  var VORSCHAU = true;
+
   // Lucide Icons
   if (window.lucide) {
     window.lucide.createIcons();
@@ -192,7 +196,8 @@
 
     document.querySelectorAll('.ref-card').forEach(function (card) {
       var hasContent = (card.getAttribute('data-bilder') || '').trim() || (card.getAttribute('data-text') || '').trim();
-      if (!hasContent) {
+      // VORSCHAU (oben): Karten auch ohne Inhalt anklickbar, damit der Kunde die Platzhalter sieht
+      if (!hasContent && !VORSCHAU) {
         // Noch keine Bilder/Beschreibung hinterlegt: Karte bleibt eine normale Kachel
         card.disabled = true;
         card.classList.add('cursor-default');
