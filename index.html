@@ -7,7 +7,7 @@
   <meta name="description"
     content="Meier Elektro in Andelfingen: Ihr Meisterbetrieb für Elektroinstallationen, Smart Home, Photovoltaik und Verkauf von erstklassigen Haushaltsgeräten.">
   <meta name="robots" content="index, follow">
-  <meta name="author" content="Meier Elektro AG">
+  <meta name="author" content="Meier Elektro">
 
   <!-- Open Graph (Für saubere Vorschau-Karten in WhatsApp, Facebook, LinkedIn) -->
   <meta property="og:type" content="website">
@@ -57,7 +57,7 @@
             <div class="flex items-center justify-between lg:justify-start w-full lg:w-auto gap-2">
               <span
                 class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-brand-yellow text-brand-black uppercase tracking-wider shrink-0">
-                <i class="w-3 h-3 mr-1 inline" data-lucide="wrench"></i> Installation &amp; Büro
+                <i class="w-3 h-3 mr-1 inline" data-lucide="wrench"></i> Installation
               </span>
               <!-- Text: Versteckt auf Handy, sichtbar ab iPad (md) -->
               <span class="hidden md:block">Mo–Fr 07:00–12:00 &amp; 13:00–17:00</span>
@@ -74,7 +74,7 @@
             <div class="flex items-center justify-between lg:justify-start w-full lg:w-auto gap-2">
               <span
                 class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-neutral-800 text-neutral-200 border border-neutral-700 shrink-0">
-                <i class="w-3 h-3 mr-1 inline" data-lucide="shopping-bag"></i> Fachgeschäft
+                <i class="w-3 h-3 mr-1 inline" data-lucide="shopping-bag"></i> Laden
               </span>
               <!-- Text: Versteckt auf Handy, sichtbar ab iPad (md) -->
               <span class="hidden md:block">Mo–Fr 08:00–12:00 &amp; 13:30–18:30 | Sa 08:00–16:00</span>
@@ -114,7 +114,7 @@
             src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlwb-8QxlLtMAbY_OEfACLiyANPAt6fOfvG0LdE9n4xLvArYuegMuik5teNIn08G34FRjsdo0CajMoHgJWkhCeaFP1Yo-08tjuaxMNKmzjIcyzUEYVQgweBN5ybm7ISPGvqvyCJyjSPE-YS8f0dYdmSIvulVm9ZnlO4RYrr-NmflEQkcCvwSjoZ94HOMYBDC0-VcZkuj0E_5FzNVRgVEpor3bNlV7Rx9XmD7qPDlF-iGYye_OHNedu6K4Cl3afkPPew18" />
           <div class="hidden xl:flex flex-col border-l border-slate-200 pl-3">
             <span class="text-[11px] font-bold uppercase tracking-wider text-brand-red">wenn es um Strom geht...</span>
-            <span class="text-[11px] text-slate-500 font-medium">8450 Andelfingen &amp; Region</span>
+            <span class="text-[11px] text-slate-500 font-medium">8450 Andelfingen &amp; Umgebung</span>
           </div>
         </a>
         <!-- Desktop Navigation Links -->
@@ -123,23 +123,52 @@
             href="#home">
             Startseite
           </a>
-          <a class="px-3.5 py-2 text-sm font-semibold text-slate-700 hover:text-black hover:bg-slate-50 rounded-md transition"
-            href="#installationen">
-            Elektroinstallation
-          </a>
-          <a class="px-3.5 py-2 text-sm font-semibold text-slate-700 hover:text-black hover:bg-slate-50 rounded-md transition"
-            href="#laden">
-            Laden &amp; Geräte
-          </a>
+          <div class="relative group nav-dropdown">
+            <a class="inline-flex items-center gap-1 px-3.5 py-2 text-sm font-semibold text-slate-700 hover:text-black hover:bg-slate-50 rounded-md transition relative"
+              href="#installationen" aria-haspopup="true">
+              Elektroinstallation
+              <i class="w-3.5 h-3.5 text-slate-400 group-hover:rotate-180 transition-transform" data-lucide="chevron-down"></i>
+            </a>
+            <div class="absolute left-0 top-full pt-2 hidden group-hover:block group-focus-within:block z-50">
+              <div class="w-56 bg-white rounded-lg shadow-lg border border-slate-200 border-t-2 border-t-brand-yellow p-2 space-y-0.5">
+                <a class="block px-3 py-2 rounded-md text-sm font-semibold text-slate-700 hover:bg-neutral-100 hover:text-black" href="ueber-uns.html">Über uns</a>
+                <a class="block px-3 py-2 rounded-md text-sm font-semibold text-slate-700 hover:bg-neutral-100 hover:text-black" href="geschichte.html">Geschichte</a>
+                <a class="block px-3 py-2 rounded-md text-sm font-semibold text-slate-700 hover:bg-neutral-100 hover:text-black" href="team.html#team-installation">Team</a>
+                <a class="block px-3 py-2 rounded-md text-sm font-semibold text-slate-700 hover:bg-neutral-100 hover:text-black" href="#referenzen">Referenzen</a>
+              </div>
+            </div>
+          </div>
+          <div class="relative group nav-dropdown">
+            <a class="inline-flex items-center gap-1 px-3.5 py-2 text-sm font-semibold text-slate-700 hover:text-black hover:bg-slate-50 rounded-md transition relative"
+              href="#laden" aria-haspopup="true">
+              Laden
+              <i class="w-3.5 h-3.5 text-slate-400 group-hover:rotate-180 transition-transform" data-lucide="chevron-down"></i>
+            </a>
+            <div class="absolute left-0 top-full pt-2 hidden group-hover:block group-focus-within:block z-50">
+              <div class="w-56 bg-white rounded-lg shadow-lg border border-slate-200 border-t-2 border-t-brand-yellow p-2 space-y-0.5">
+                <a class="block px-3 py-2 rounded-md text-sm font-semibold text-slate-700 hover:bg-neutral-100 hover:text-black" href="rundgang.html">Rundgang</a>
+                <a class="block px-3 py-2 rounded-md text-sm font-semibold text-slate-700 hover:bg-neutral-100 hover:text-black" href="team.html#team-laden">Team</a>
+              </div>
+            </div>
+          </div>
           <a class="px-3.5 py-2 text-sm font-semibold text-slate-700 hover:text-black hover:bg-slate-50 rounded-md transition"
             href="#aktuell">
             Aktuell
           </a>
-          <a class="px-3.5 py-2 text-sm font-semibold text-slate-700 hover:text-black hover:bg-slate-50 rounded-md transition relative"
-            href="#lehrstellen">
-            Karriere
+          <div class="relative group nav-dropdown">
+            <a class="inline-flex items-center gap-1 px-3.5 py-2 text-sm font-semibold text-slate-700 hover:text-black hover:bg-slate-50 rounded-md transition relative"
+              href="#lehrstellen" aria-haspopup="true">
+              Karriere
+              <i class="w-3.5 h-3.5 text-slate-400 group-hover:rotate-180 transition-transform" data-lucide="chevron-down"></i>
             <span class="absolute top-1.5 right-1 w-2 h-2 rounded-full bg-brand-red"></span>
-          </a>
+            </a>
+            <div class="absolute left-0 top-full pt-2 hidden group-hover:block group-focus-within:block z-50">
+              <div class="w-56 bg-white rounded-lg shadow-lg border border-slate-200 border-t-2 border-t-brand-yellow p-2 space-y-0.5">
+                <a class="block px-3 py-2 rounded-md text-sm font-semibold text-slate-700 hover:bg-neutral-100 hover:text-black" href="#stellen">Offene Stellen</a>
+                <a class="block px-3 py-2 rounded-md text-sm font-semibold text-slate-700 hover:bg-neutral-100 hover:text-black" href="#lehre">Lehre</a>
+              </div>
+            </div>
+          </div>
           <a class="px-3.5 py-2 text-sm font-semibold text-slate-700 hover:text-black hover:bg-slate-50 rounded-md transition"
             href="#kontakt">
             Kontakt
@@ -171,23 +200,37 @@
       <a class="mobile-nav-link block px-3 py-2 rounded-md text-base font-bold text-black bg-neutral-100" href="#home">
         Startseite
       </a>
-      <a class="mobile-nav-link block px-3 py-2 rounded-md text-base font-semibold text-slate-700 hover:bg-slate-50"
+      <a class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-md text-base font-semibold text-slate-700 hover:bg-slate-50"
         href="#installationen">
-        Elektroinstallation
+        <span>Elektroinstallation</span>
       </a>
-      <a class="mobile-nav-link block px-3 py-2 rounded-md text-base font-semibold text-slate-700 hover:bg-slate-50"
+      <div class="ml-4 pl-3 border-l-2 border-brand-yellow space-y-0.5">
+        <a class="mobile-nav-link block px-3 py-1.5 rounded-md text-sm font-medium text-slate-600 hover:bg-slate-50" href="ueber-uns.html">Über uns</a>
+        <a class="mobile-nav-link block px-3 py-1.5 rounded-md text-sm font-medium text-slate-600 hover:bg-slate-50" href="geschichte.html">Geschichte</a>
+        <a class="mobile-nav-link block px-3 py-1.5 rounded-md text-sm font-medium text-slate-600 hover:bg-slate-50" href="team.html#team-installation">Team</a>
+        <a class="mobile-nav-link block px-3 py-1.5 rounded-md text-sm font-medium text-slate-600 hover:bg-slate-50" href="#referenzen">Referenzen</a>
+      </div>
+      <a class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-md text-base font-semibold text-slate-700 hover:bg-slate-50"
         href="#laden">
-        Laden &amp; Haushaltsgeräte
+        <span>Laden</span>
       </a>
-      <a class="mobile-nav-link block px-3 py-2 rounded-md text-base font-semibold text-slate-700 hover:bg-slate-50"
+      <div class="ml-4 pl-3 border-l-2 border-brand-yellow space-y-0.5">
+        <a class="mobile-nav-link block px-3 py-1.5 rounded-md text-sm font-medium text-slate-600 hover:bg-slate-50" href="rundgang.html">Rundgang</a>
+        <a class="mobile-nav-link block px-3 py-1.5 rounded-md text-sm font-medium text-slate-600 hover:bg-slate-50" href="team.html#team-laden">Team</a>
+      </div>
+      <a class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-md text-base font-semibold text-slate-700 hover:bg-slate-50"
         href="#aktuell">
-        Aktuell (Betrieb)
+        <span>Aktuell</span>
       </a>
       <a class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-md text-base font-semibold text-slate-700 hover:bg-slate-50"
         href="#lehrstellen">
-        <span>Lehrstellen &amp; Karriere</span>
+        <span>Karriere</span>
         <span class="text-xs bg-brand-yellow text-brand-black font-bold px-2 py-0.5 rounded">Offen</span>
       </a>
+      <div class="ml-4 pl-3 border-l-2 border-brand-yellow space-y-0.5">
+        <a class="mobile-nav-link block px-3 py-1.5 rounded-md text-sm font-medium text-slate-600 hover:bg-slate-50" href="#stellen">Offene Stellen</a>
+        <a class="mobile-nav-link block px-3 py-1.5 rounded-md text-sm font-medium text-slate-600 hover:bg-slate-50" href="#lehre">Lehre</a>
+      </div>
       <a class="mobile-nav-link block px-3 py-2 rounded-md text-base font-semibold text-slate-700 hover:bg-slate-50"
         href="#kontakt">
         Kontakt &amp; Anfahrt
@@ -195,7 +238,7 @@
       <div class="pt-4 mt-2 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs">
         <a class="flex items-center justify-center gap-1.5 p-2.5 rounded-md bg-neutral-100 text-black font-bold border border-slate-200"
           href="tel:0523052200">
-          <i class="w-3.5 h-3.5 text-brand-red" data-lucide="wrench"></i> Büro anrufen
+          <i class="w-3.5 h-3.5 text-brand-red" data-lucide="wrench"></i> Installation anrufen
         </a>
         <a class="flex items-center justify-center gap-1.5 p-2.5 rounded-md bg-neutral-100 text-black font-bold border border-slate-200"
           href="tel:0523052205">
@@ -238,9 +281,8 @@
             Ihr Fachbetrieb für Elektroinstallationen, Kommunikationstechnik und Haushaltsgeräte.
           </p>
           <p class="text-sm text-slate-500 leading-relaxed max-w-xl">
-            Seit über drei Jahrzehnten steht unser Meisterbetrieb für Schweizer Handwerksqualität, moderne
-            Gebäudeautomation, saubere Neu- und Umbauten sowie ein persönliches Fachgeschäft mit erstklassigem
-            Reparaturservice.
+            <!-- PLATZHALTER: Hier kommt „Text 1“ vom Kunden hinein. -->
+            <mark class="bg-yellow-100 px-1">Platzhalter für Text 1 (folgt vom Kunden).</mark>
           </p>
           <!-- Call to Action Buttons: Primär Gelb, Sekundär Clean Weiß mit Kontur -->
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-3">
@@ -282,9 +324,11 @@
           <div class="relative mx-auto max-w-md lg:max-w-none">
             <!-- Haupt-Visual Card mit subtiler Gelb-Rot Umrandung -->
             <div class="relative rounded-xl overflow-hidden shadow-xl border border-slate-200 bg-white">
-              <div class="h-64 sm:h-80 w-full relative bg-neutral-900">
-                <!-- Grafisches Schaltschrank-/Planungs-Schema im Corporate Design -->
-                <svg class="w-full h-full object-cover" fill="none" viewbox="0 0 600 450"
+              <div class="h-64 sm:h-80 w-full relative bg-neutral-900 overflow-hidden" id="heroSlideshow"
+                aria-roledescription="Diashow" aria-label="Bilder von Meier Elektro">
+                <!-- Bilder-Diashow: weitere Slides einfach als .hero-slide ergänzen -->
+                <div class="hero-slide absolute inset-0 opacity-100 transition-opacity duration-700">
+                  <svg class="w-full h-full object-cover" fill="none" viewbox="0 0 600 450"
                   xmlns="http://www.w3.org/2000/svg">
                   <rect fill="#171717" height="450" width="600"></rect>
                   <!-- Schaltleitungen & Stromkreise in Gelb & Rot -->
@@ -320,6 +364,31 @@
                       text-anchor="middle" x="90" y="125">SMART SYSTEM OK</text>
                   </g>
                 </svg>
+                </div>
+                <!-- Slide 2: PLATZHALTER – ersetzen durch <img src="img/diashow-2.jpg" alt="…" class="w-full h-full object-cover"> -->
+                <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-700" aria-hidden="true">
+                  <div class="w-full h-full flex flex-col items-center justify-center gap-2 bg-neutral-800 text-neutral-400 swiss-grid-dark">
+                    <i class="w-10 h-10 text-brand-yellow" data-lucide="image"></i>
+                    <span class="text-xs font-bold uppercase tracking-widest">Foto 2 folgt</span>
+                    <span class="text-[11px]">z. B. Baustelle / Installation</span>
+                  </div>
+                </div>
+                <!-- Slide 3: PLATZHALTER – ersetzen durch <img src="img/diashow-3.jpg" alt="…" class="w-full h-full object-cover"> -->
+                <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-700" aria-hidden="true">
+                  <div class="w-full h-full flex flex-col items-center justify-center gap-2 bg-neutral-800 text-neutral-400 swiss-grid-dark">
+                    <i class="w-10 h-10 text-brand-yellow" data-lucide="image"></i>
+                    <span class="text-xs font-bold uppercase tracking-widest">Foto 3 folgt</span>
+                    <span class="text-[11px]">z. B. Laden / Ausstellung</span>
+                  </div>
+                </div>
+                <!-- Slide 4: PLATZHALTER – ersetzen durch <img src="img/diashow-4.jpg" alt="…" class="w-full h-full object-cover"> -->
+                <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-700" aria-hidden="true">
+                  <div class="w-full h-full flex flex-col items-center justify-center gap-2 bg-neutral-800 text-neutral-400 swiss-grid-dark">
+                    <i class="w-10 h-10 text-brand-yellow" data-lucide="image"></i>
+                    <span class="text-xs font-bold uppercase tracking-widest">Foto 4 folgt</span>
+                    <span class="text-[11px]">z. B. Team / Fahrzeuge</span>
+                  </div>
+                </div>
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
                 <div class="absolute bottom-4 left-5 right-5 text-white flex items-center justify-between">
                   <div>
@@ -329,49 +398,31 @@
                     </span>
                     <p class="text-xs font-semibold text-neutral-200">Zertifizierte Elektro- und Gebäude-Sicherheit</p>
                   </div>
-                  <div
-                    class="h-6 w-6 rounded bg-brand-red flex items-center justify-center text-white text-xs font-bold">
-                    +
-                  </div>
+                  <div class="flex items-center gap-1.5" id="heroDots"></div>
                 </div>
+                <button type="button" class="hero-prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 hover:bg-black/70 text-white flex items-center justify-center transition" aria-label="Vorheriges Bild">
+                  <i class="w-4 h-4" data-lucide="chevron-left"></i>
+                </button>
+                <button type="button" class="hero-next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 hover:bg-black/70 text-white flex items-center justify-center transition" aria-label="Nächstes Bild">
+                  <i class="w-4 h-4" data-lucide="chevron-right"></i>
+                </button>
               </div>
               <!-- Direktdraht Boxen im reinen Schweizer Weiß-Look -->
               <div class="p-6 bg-white space-y-4">
-                <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                  <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Direktkontakt 8450
-                    Andelfingen</span>
-                  <span class="inline-flex items-center text-xs font-semibold text-slate-800">
-                    <span class="w-2 h-2 rounded-full bg-brand-yellow mr-1.5 border border-black/20"></span> Jetzt
-                    erreichbar
-                  </span>
-                </div>
                 <div class="grid grid-cols-2 gap-3 text-left">
                   <a class="p-3 rounded-lg border border-slate-200 hover:border-brand-yellow hover:bg-neutral-50 transition group"
                     href="tel:0523052200">
-                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Installation &amp; Büro
-                    </div>
+                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Installation</div>
                     <div class="text-sm font-extrabold text-brand-black group-hover:text-brand-red transition">052 305
                       22 00</div>
                   </a>
                   <a class="p-3 rounded-lg border border-slate-200 hover:border-brand-yellow hover:bg-neutral-50 transition group"
                     href="tel:0523052205">
-                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Laden &amp; Service</div>
+                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Laden</div>
                     <div class="text-sm font-extrabold text-brand-black group-hover:text-brand-red transition">052 305
                       22 05</div>
                   </a>
                 </div>
-              </div>
-            </div>
-            <!-- Floating Badge -->
-            <div
-              class="absolute -bottom-5 -left-4 bg-white rounded-lg shadow-md border-2 border-brand-yellow p-3 flex items-center gap-3">
-              <div
-                class="w-10 h-10 rounded bg-brand-yellow text-brand-black flex items-center justify-center shrink-0 font-bold">
-                <i class="w-5 h-5" data-lucide="shield-check"></i>
-              </div>
-              <div class="text-xs">
-                <p class="font-extrabold text-brand-black">Eidg. diplomierte Experten</p>
-                <p class="text-slate-500 font-medium">Konzessionierte Elektro-Installateure</p>
               </div>
             </div>
           </div>
@@ -417,7 +468,7 @@
             <div class="flex items-center justify-between mb-4">
               <span
                 class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-brand-yellow text-brand-black text-xs font-black uppercase tracking-wider">
-                <i class="w-3.5 h-3.5 text-brand-black" data-lucide="zap"></i> Bereich 01 • Elektro
+                <i class="w-3.5 h-3.5 text-brand-black" data-lucide="zap"></i> Bereich Elektro
               </span>
               <div class="w-10 h-10 rounded bg-neutral-100 flex items-center justify-center text-brand-black">
                 <i class="w-5 h-5" data-lucide="wrench"></i>
@@ -434,7 +485,7 @@
           <div class="p-8 flex-1 flex flex-col justify-between space-y-6">
             <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
               Wir planen und realisieren moderne elektrotechnische Gesamtlösungen. Von der Stark- und
-              Schwachstrominstallation über intelligente Gebäudeautomation (KNX/Smart Home) bis hin zur zukunftssicheren
+              Schwachstrominstallation über intelligente Gebäudeautomation bis hin zur zukunftssicheren
               Photovoltaik- und E-Mobilitäts-Ladeinfrastruktur.
             </p>
             <!-- Feature Bullets mit Gelb-Rot Signalfarben -->
@@ -458,15 +509,9 @@
                 <span class="w-4 h-4 rounded-full bg-brand-yellow flex items-center justify-center shrink-0 mt-0.5">
                   <i class="w-2.5 h-2.5 text-brand-black" data-lucide="check"></i>
                 </span>
-                <span class="text-xs sm:text-sm text-slate-800 font-medium">E-Mobilität (Ladestationen)</span>
+                <span class="text-xs sm:text-sm text-slate-800 font-medium">E-Mobilität</span>
               </div>
 
-              <div class="flex items-start gap-2.5">
-                <span class="w-4 h-4 rounded-full bg-brand-yellow flex items-center justify-center shrink-0 mt-0.5">
-                  <i class="w-2.5 h-2.5 text-brand-black" data-lucide="check"></i>
-                </span>
-                <span class="text-xs sm:text-sm text-slate-800 font-medium">Sicherheitsnachweise (SiNa)</span>
-              </div>
 
               <div class="flex items-start gap-2.5">
                 <span class="w-4 h-4 rounded-full bg-brand-yellow flex items-center justify-center shrink-0 mt-0.5">
@@ -475,13 +520,40 @@
                 <span class="text-xs sm:text-sm text-slate-800 font-medium">Netzwerk- &amp; Glasfasertechnik</span>
               </div>
 
+              <div class="flex items-start gap-2.5">
+                <span class="w-4 h-4 rounded-full bg-brand-yellow flex items-center justify-center shrink-0 mt-0.5">
+                  <i class="w-2.5 h-2.5 text-brand-black" data-lucide="check"></i>
+                </span>
+                <span class="text-xs sm:text-sm text-slate-800 font-medium">Industrie</span>
+              </div>
+
+              <div class="flex items-start gap-2.5">
+                <span class="w-4 h-4 rounded-full bg-brand-yellow flex items-center justify-center shrink-0 mt-0.5">
+                  <i class="w-2.5 h-2.5 text-brand-black" data-lucide="check"></i>
+                </span>
+                <span class="text-xs sm:text-sm text-slate-800 font-medium">Haushaltgeräte</span>
+              </div>
+
+              <div class="flex items-start gap-2.5">
+                <span class="w-4 h-4 rounded-full bg-brand-yellow flex items-center justify-center shrink-0 mt-0.5">
+                  <i class="w-2.5 h-2.5 text-brand-black" data-lucide="check"></i>
+                </span>
+                <span class="text-xs sm:text-sm text-slate-800 font-medium">Service &amp; Unterhalt</span>
+              </div>
+
+              <div class="flex items-start gap-2.5">
+                <span class="w-4 h-4 rounded-full bg-brand-yellow flex items-center justify-center shrink-0 mt-0.5">
+                  <i class="w-2.5 h-2.5 text-brand-black" data-lucide="check"></i>
+                </span>
+                <span class="text-xs sm:text-sm text-slate-800 font-medium">Planung</span>
+              </div>
+
             </div>
             <!-- Footer Box mit Öffnungszeiten & Telefon -->
             <div
               class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-neutral-50 -mx-8 -mb-8 p-6">
               <div>
-                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Büro &amp; Projektleitung
-                </div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Installation</div>
                 <div class="text-xs text-slate-700 font-semibold mt-0.5">Mo–Fr 07:00–12:00 &amp; 13:00–17:00</div>
               </div>
               <a class="inline-flex items-center justify-center px-4 py-2.5 rounded-md bg-brand-yellow hover:bg-brand-yellowHover text-brand-black text-xs font-extrabold transition shadow-xs"
@@ -501,14 +573,14 @@
             <div class="flex items-center justify-between mb-4">
               <span
                 class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-neutral-100 border border-slate-200 text-brand-black text-xs font-bold uppercase tracking-wider">
-                <i class="w-3.5 h-3.5 text-brand-red" data-lucide="shopping-bag"></i> Bereich 02 • Fachgeschäft
+                <i class="w-3.5 h-3.5 text-brand-red" data-lucide="shopping-bag"></i> Bereich Fachgeschäft
               </span>
               <div class="w-10 h-10 rounded bg-neutral-100 flex items-center justify-center text-brand-black">
                 <i class="w-5 h-5" data-lucide="tv"></i>
               </div>
             </div>
             <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-black">
-              Fachgeschäft &amp; Haushaltsgeräte
+              Elektro &amp; Haushaltsgeschäft
             </h3>
             <p class="text-slate-500 text-sm mt-1 font-medium">
               Verkauf, persönliche Beratung &amp; Reparatur-Service
@@ -549,18 +621,6 @@
                 <span class="text-xs sm:text-sm text-slate-800 font-medium">TV, Audio &amp;
                   Unterhaltungselektronik</span>
               </div>
-              <div class="flex items-start gap-2.5">
-                <span class="w-4 h-4 rounded-full bg-brand-yellow flex items-center justify-center shrink-0 mt-0.5">
-                  <i class="w-2.5 h-2.5 text-brand-black" data-lucide="check"></i>
-                </span>
-                <span class="text-xs sm:text-sm text-slate-800 font-medium">Eigener Reparaturservice vor Ort</span>
-              </div>
-              <div class="flex items-start gap-2.5">
-                <span class="w-4 h-4 rounded-full bg-brand-yellow flex items-center justify-center shrink-0 mt-0.5">
-                  <i class="w-2.5 h-2.5 text-brand-black" data-lucide="check"></i>
-                </span>
-                <span class="text-xs sm:text-sm text-slate-800 font-medium">Fachgerechte Altgeräte-Entsorgung</span>
-              </div>
             </div>
             <!-- Footer Box mit Öffnungszeiten & Telefon -->
             <div
@@ -585,7 +645,7 @@
   <!-- ========================================================= -->
   <!-- 3.5 REFERENZEN & PARTNER (UMFASSENDES GRID)               -->
   <!-- ========================================================= -->
-  <section class="py-20 bg-neutral-50 border-t border-slate-200">
+  <section class="py-20 bg-neutral-50 border-t border-slate-200 scroll-mt-28" id="referenzen">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <!-- Section Header -->
@@ -598,8 +658,8 @@
           Unsere Referenzen in der Region
         </h2>
         <p class="text-slate-600 mt-4 text-base md:text-lg">
-          Seit über 30 Jahren vertrauen Privatkunden, das lokale Gewerbe und die öffentliche Hand auf unsere
-          zuverlässige Arbeit. Hier ein Auszug unserer Geschäftskunden:
+          Seit über 80 Jahren vertrauen Privatkunden, das lokale Gewerbe und die öffentliche Hand auf unsere
+          zuverlässige Arbeit. Hier ein Auszug unserer Geschäftskunden. Klicken Sie auf eine Referenz für Bilder und Beschreibung:
         </p>
       </div>
 
@@ -607,122 +667,139 @@
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
         <!-- Ref 1 -->
-        <div
-          class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group">
+        <!-- Galerie: data-bilder = bis zu 4 Bildpfade mit Komma getrennt, data-text = Beschreibung -->
+        <button type="button" data-bilder="" data-text=""
+          class="ref-card text-left w-full bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group focus:outline-none focus:ring-2 focus:ring-brand-yellow">
           <div
             class="w-10 h-10 rounded bg-neutral-50 border border-slate-100 flex items-center justify-center shrink-0 text-slate-500 group-hover:bg-red-50 group-hover:text-brand-red transition">
             <i data-lucide="landmark" class="w-5 h-5"></i>
           </div>
-          <div class="pt-0.5">
-            <h4 class="font-extrabold text-brand-black text-sm leading-snug">Gemeinde Andelfingen & Kleinandelfingen
-            </h4>
-            <p class="text-xs text-slate-500 mt-1">Öffentliche Hand</p>
+          <div class="pt-0.5 flex-1">
+            <span class="ref-title block font-extrabold text-brand-black text-sm leading-snug">Gemeinde Andelfingen & Kleinandelfingen</span>
+            <span class="ref-ort block text-xs text-slate-500 mt-1">Öffentliche Hand</span>
           </div>
-        </div>
+          <i class="w-4 h-4 text-slate-300 group-hover:text-brand-red transition shrink-0 mt-1" data-lucide="images"></i>
+        </button>
 
         <!-- Ref 2 -->
-        <div
-          class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group">
+        <!-- Galerie: data-bilder = bis zu 4 Bildpfade mit Komma getrennt, data-text = Beschreibung -->
+        <button type="button" data-bilder="" data-text=""
+          class="ref-card text-left w-full bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group focus:outline-none focus:ring-2 focus:ring-brand-yellow">
           <div
             class="w-10 h-10 rounded bg-neutral-50 border border-slate-100 flex items-center justify-center shrink-0 text-slate-500 group-hover:bg-red-50 group-hover:text-brand-red transition">
             <i data-lucide="droplets" class="w-5 h-5"></i>
           </div>
-          <div class="pt-0.5">
-            <h4 class="font-extrabold text-brand-black text-sm leading-snug">Fink Sanitär + Heizung</h4>
-            <p class="text-xs text-slate-500 mt-1">Kleinandelfingen</p>
+          <div class="pt-0.5 flex-1">
+            <span class="ref-title block font-extrabold text-brand-black text-sm leading-snug">Fink Sanitär + Heizung</span>
+            <span class="ref-ort block text-xs text-slate-500 mt-1">Kleinandelfingen</span>
           </div>
-        </div>
+          <i class="w-4 h-4 text-slate-300 group-hover:text-brand-red transition shrink-0 mt-1" data-lucide="images"></i>
+        </button>
 
         <!-- Ref 3 -->
-        <div
-          class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group">
+        <!-- Galerie: data-bilder = bis zu 4 Bildpfade mit Komma getrennt, data-text = Beschreibung -->
+        <button type="button" data-bilder="" data-text=""
+          class="ref-card text-left w-full bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group focus:outline-none focus:ring-2 focus:ring-brand-yellow">
           <div
             class="w-10 h-10 rounded bg-neutral-50 border border-slate-100 flex items-center justify-center shrink-0 text-slate-500 group-hover:bg-red-50 group-hover:text-brand-red transition">
             <i data-lucide="shopping-cart" class="w-5 h-5"></i>
           </div>
-          <div class="pt-0.5">
-            <h4 class="font-extrabold text-brand-black text-sm leading-snug">Landi</h4>
-            <p class="text-xs text-slate-500 mt-1">Marthalen</p>
+          <div class="pt-0.5 flex-1">
+            <span class="ref-title block font-extrabold text-brand-black text-sm leading-snug">Landi</span>
+            <span class="ref-ort block text-xs text-slate-500 mt-1">Marthalen</span>
           </div>
-        </div>
+          <i class="w-4 h-4 text-slate-300 group-hover:text-brand-red transition shrink-0 mt-1" data-lucide="images"></i>
+        </button>
 
         <!-- Ref 4 -->
-        <div
-          class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group">
+        <!-- Galerie: data-bilder = bis zu 4 Bildpfade mit Komma getrennt, data-text = Beschreibung -->
+        <button type="button" data-bilder="" data-text=""
+          class="ref-card text-left w-full bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group focus:outline-none focus:ring-2 focus:ring-brand-yellow">
           <div
             class="w-10 h-10 rounded bg-neutral-50 border border-slate-100 flex items-center justify-center shrink-0 text-slate-500 group-hover:bg-red-50 group-hover:text-brand-red transition">
             <i data-lucide="store" class="w-5 h-5"></i>
           </div>
-          <div class="pt-0.5">
-            <h4 class="font-extrabold text-brand-black text-sm leading-snug">Volg</h4>
-            <p class="text-xs text-slate-500 mt-1">Trüllikon</p>
+          <div class="pt-0.5 flex-1">
+            <span class="ref-title block font-extrabold text-brand-black text-sm leading-snug">Volg</span>
+            <span class="ref-ort block text-xs text-slate-500 mt-1">Trüllikon</span>
           </div>
-        </div>
+          <i class="w-4 h-4 text-slate-300 group-hover:text-brand-red transition shrink-0 mt-1" data-lucide="images"></i>
+        </button>
 
         <!-- Ref 5 -->
-        <div
-          class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group">
+        <!-- Galerie: data-bilder = bis zu 4 Bildpfade mit Komma getrennt, data-text = Beschreibung -->
+        <button type="button" data-bilder="" data-text=""
+          class="ref-card text-left w-full bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group focus:outline-none focus:ring-2 focus:ring-brand-yellow">
           <div
             class="w-10 h-10 rounded bg-neutral-50 border border-slate-100 flex items-center justify-center shrink-0 text-slate-500 group-hover:bg-red-50 group-hover:text-brand-red transition">
             <i data-lucide="waves" class="w-5 h-5"></i>
           </div>
-          <div class="pt-0.5">
-            <h4 class="font-extrabold text-brand-black text-sm leading-snug">Hallen- und Freibad</h4>
-            <p class="text-xs text-slate-500 mt-1">Rheinau</p>
+          <div class="pt-0.5 flex-1">
+            <span class="ref-title block font-extrabold text-brand-black text-sm leading-snug">Hallen- und Freibad</span>
+            <span class="ref-ort block text-xs text-slate-500 mt-1">Rheinau</span>
           </div>
-        </div>
+          <i class="w-4 h-4 text-slate-300 group-hover:text-brand-red transition shrink-0 mt-1" data-lucide="images"></i>
+        </button>
 
         <!-- Ref 6 -->
-        <div
-          class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group">
+        <!-- Galerie: data-bilder = bis zu 4 Bildpfade mit Komma getrennt, data-text = Beschreibung -->
+        <button type="button" data-bilder="" data-text=""
+          class="ref-card text-left w-full bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group focus:outline-none focus:ring-2 focus:ring-brand-yellow">
           <div
             class="w-10 h-10 rounded bg-neutral-50 border border-slate-100 flex items-center justify-center shrink-0 text-slate-500 group-hover:bg-red-50 group-hover:text-brand-red transition">
             <i data-lucide="shopping-bag" class="w-5 h-5"></i>
           </div>
-          <div class="pt-0.5">
-            <h4 class="font-extrabold text-brand-black text-sm leading-snug">Denner</h4>
-            <p class="text-xs text-slate-500 mt-1">Kleinandelfingen</p>
+          <div class="pt-0.5 flex-1">
+            <span class="ref-title block font-extrabold text-brand-black text-sm leading-snug">Denner</span>
+            <span class="ref-ort block text-xs text-slate-500 mt-1">Kleinandelfingen</span>
           </div>
-        </div>
+          <i class="w-4 h-4 text-slate-300 group-hover:text-brand-red transition shrink-0 mt-1" data-lucide="images"></i>
+        </button>
 
         <!-- Ref 7 -->
-        <div
-          class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group">
+        <!-- Galerie: data-bilder = bis zu 4 Bildpfade mit Komma getrennt, data-text = Beschreibung -->
+        <button type="button" data-bilder="" data-text=""
+          class="ref-card text-left w-full bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group focus:outline-none focus:ring-2 focus:ring-brand-yellow">
           <div
             class="w-10 h-10 rounded bg-neutral-50 border border-slate-100 flex items-center justify-center shrink-0 text-slate-500 group-hover:bg-red-50 group-hover:text-brand-red transition">
             <i data-lucide="factory" class="w-5 h-5"></i>
           </div>
-          <div class="pt-0.5">
-            <h4 class="font-extrabold text-brand-black text-sm leading-snug">Andair AG</h4>
-            <p class="text-xs text-slate-500 mt-1">Andelfingen</p>
+          <div class="pt-0.5 flex-1">
+            <span class="ref-title block font-extrabold text-brand-black text-sm leading-snug">Andair AG</span>
+            <span class="ref-ort block text-xs text-slate-500 mt-1">Andelfingen</span>
           </div>
-        </div>
+          <i class="w-4 h-4 text-slate-300 group-hover:text-brand-red transition shrink-0 mt-1" data-lucide="images"></i>
+        </button>
 
         <!-- Ref 8 -->
-        <div
-          class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group">
+        <!-- Galerie: data-bilder = bis zu 4 Bildpfade mit Komma getrennt, data-text = Beschreibung -->
+        <button type="button" data-bilder="" data-text=""
+          class="ref-card text-left w-full bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group focus:outline-none focus:ring-2 focus:ring-brand-yellow">
           <div
             class="w-10 h-10 rounded bg-neutral-50 border border-slate-100 flex items-center justify-center shrink-0 text-slate-500 group-hover:bg-red-50 group-hover:text-brand-red transition">
             <i data-lucide="building-2" class="w-5 h-5"></i>
           </div>
-          <div class="pt-0.5">
-            <h4 class="font-extrabold text-brand-black text-sm leading-snug">Badertscher Handels- und Invest AG</h4>
-            <p class="text-xs text-slate-500 mt-1">Kleinandelfingen</p>
+          <div class="pt-0.5 flex-1">
+            <span class="ref-title block font-extrabold text-brand-black text-sm leading-snug">Badertscher Handels- und Invest AG</span>
+            <span class="ref-ort block text-xs text-slate-500 mt-1">Kleinandelfingen</span>
           </div>
-        </div>
+          <i class="w-4 h-4 text-slate-300 group-hover:text-brand-red transition shrink-0 mt-1" data-lucide="images"></i>
+        </button>
 
         <!-- Ref 9 -->
-        <div
-          class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group">
+        <!-- Galerie: data-bilder = bis zu 4 Bildpfade mit Komma getrennt, data-text = Beschreibung -->
+        <button type="button" data-bilder="" data-text=""
+          class="ref-card text-left w-full bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group focus:outline-none focus:ring-2 focus:ring-brand-yellow">
           <div
             class="w-10 h-10 rounded bg-neutral-50 border border-slate-100 flex items-center justify-center shrink-0 text-slate-500 group-hover:bg-red-50 group-hover:text-brand-red transition">
             <i data-lucide="heart-pulse" class="w-5 h-5"></i>
           </div>
-          <div class="pt-0.5">
-            <h4 class="font-extrabold text-brand-black text-sm leading-snug">Alters- und Pflegeheim "Rosengarten"</h4>
-            <p class="text-xs text-slate-500 mt-1">Kleinandelfingen</p>
+          <div class="pt-0.5 flex-1">
+            <span class="ref-title block font-extrabold text-brand-black text-sm leading-snug">Alters- und Pflegeheim "Rosengarten"</span>
+            <span class="ref-ort block text-xs text-slate-500 mt-1">Kleinandelfingen</span>
           </div>
-        </div>
+          <i class="w-4 h-4 text-slate-300 group-hover:text-brand-red transition shrink-0 mt-1" data-lucide="images"></i>
+        </button>
 
       </div>
 
@@ -748,7 +825,7 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
         <div>
           <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-brand-red mb-2">
-            <i class="w-4 h-4" data-lucide="instagram"></i> Live-Einblicke aus Andelfingen
+            <i class="w-4 h-4" data-lucide="instagram"></i> Live-Einblicke bei Meier Elektro
           </div>
           <h2 class="font-display font-black text-3xl sm:text-4xl text-brand-black tracking-tight">
             Aktuell aus unserem Betrieb
@@ -759,7 +836,7 @@
           </p>
         </div>
         <a class="inline-flex items-center self-start md:self-auto gap-2 text-xs font-bold text-brand-black hover:text-brand-red transition py-2.5 px-4 rounded-md bg-neutral-100 hover:bg-neutral-200 border border-slate-200"
-          href="https://instagram.com" target="_blank">
+          href="https://www.instagram.com/meierelektro/" target="_blank" rel="noopener">
           <span>@meierelektro folgen</span>
           <i class="w-3.5 h-3.5" data-lucide="external-link"></i>
         </a>
@@ -972,13 +1049,6 @@
           </div>
         </article>
       </div>
-      <!-- Hinweis Entwickler -->
-      <div class="mt-8 text-center">
-        <p class="text-xs text-slate-500 font-medium">
-          <i class="w-3.5 h-3.5 inline mr-1 text-brand-red" data-lucide="code"></i>
-          <mark>Hinweis für Calvin:</mark> Dieses Grid kann durch ein Instagram-Embed (z.B. Curator.io) ersetzt werden.
-        </p>
-      </div>
     </div>
   </section>
   <!-- ========================================================= -->
@@ -1008,8 +1078,8 @@
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
 
         <!-- KARTE 1: Offene Stelle (Fachkraft) -->
-        <div
-          class="bg-white rounded-xl p-8 border-2 border-slate-200 hover:border-brand-red transition-all shadow-sm hover:shadow-md flex flex-col justify-between group relative overflow-hidden">
+        <div id="stellen"
+          class="job-card cursor-pointer scroll-mt-28 bg-white rounded-xl p-8 border-2 border-slate-200 hover:border-brand-red transition-all shadow-sm hover:shadow-md flex flex-col justify-between group relative overflow-hidden">
           <!-- Roter Rand oben als subtiler Marker für "Job" -->
           <div class="absolute top-0 left-0 w-full h-1.5 bg-brand-red"></div>
 
@@ -1038,18 +1108,37 @@
                 Servicefahrzeug</span>
             </div>
           </div>
+          <!-- Zusatzinfos (klappen beim Anklicken auf). PLATZHALTER: Inhalte vom Kunden ergänzen. -->
+          <div class="job-details hidden mt-5 pt-5 border-t border-dashed border-slate-200 text-sm text-slate-600 space-y-3">
+            <div>
+              <h4 class="font-bold text-brand-black text-xs uppercase tracking-wider mb-1">Deine Aufgaben</h4>
+              <p><mark class="bg-yellow-100 px-1">Platzhalter: Aufgaben für „Elektroinstallateur/-in EFZ (Fachkraft)“ folgen.</mark></p>
+            </div>
+            <div>
+              <h4 class="font-bold text-brand-black text-xs uppercase tracking-wider mb-1">Was du mitbringst</h4>
+              <p><mark class="bg-yellow-100 px-1">Platzhalter: Anforderungen folgen.</mark></p>
+            </div>
+            <div>
+              <h4 class="font-bold text-brand-black text-xs uppercase tracking-wider mb-1">Was wir dir bieten</h4>
+              <p><mark class="bg-yellow-100 px-1">Platzhalter: Angebot folgt.</mark></p>
+            </div>
+          </div>
           <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
             <a class="inline-flex items-center gap-1 text-sm font-extrabold text-brand-black group-hover:text-brand-red transition"
               href="#kontakt">
               <span>Jetzt bewerben</span>
               <i class="w-4 h-4 group-hover:translate-x-1 transition-transform" data-lucide="arrow-right"></i>
             </a>
+            <button type="button" class="job-toggle inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-brand-black transition" aria-expanded="false">
+              <span>Mehr Infos</span>
+              <i class="w-4 h-4 transition-transform" data-lucide="chevron-down"></i>
+            </button>
           </div>
         </div>
 
         <!-- KARTE 2: Lehrstelle Elektro -->
-        <div
-          class="bg-white rounded-xl p-8 border-2 border-slate-200 hover:border-black transition-all shadow-sm hover:shadow-md flex flex-col justify-between group">
+        <div id="lehre"
+          class="job-card cursor-pointer scroll-mt-28 bg-white rounded-xl p-8 border-2 border-slate-200 hover:border-black transition-all shadow-sm hover:shadow-md flex flex-col justify-between group">
           <div class="space-y-4">
             <div class="flex items-start justify-between">
               <div>
@@ -1075,18 +1164,37 @@
                 Geschick</span>
             </div>
           </div>
+          <!-- Zusatzinfos (klappen beim Anklicken auf). PLATZHALTER: Inhalte vom Kunden ergänzen. -->
+          <div class="job-details hidden mt-5 pt-5 border-t border-dashed border-slate-200 text-sm text-slate-600 space-y-3">
+            <div>
+              <h4 class="font-bold text-brand-black text-xs uppercase tracking-wider mb-1">Deine Aufgaben</h4>
+              <p><mark class="bg-yellow-100 px-1">Platzhalter: Aufgaben für „Lehre Elektroinstallateur/-in EFZ“ folgen.</mark></p>
+            </div>
+            <div>
+              <h4 class="font-bold text-brand-black text-xs uppercase tracking-wider mb-1">Was du mitbringst</h4>
+              <p><mark class="bg-yellow-100 px-1">Platzhalter: Anforderungen folgen.</mark></p>
+            </div>
+            <div>
+              <h4 class="font-bold text-brand-black text-xs uppercase tracking-wider mb-1">Was wir dir bieten</h4>
+              <p><mark class="bg-yellow-100 px-1">Platzhalter: Angebot folgt.</mark></p>
+            </div>
+          </div>
           <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
             <a class="inline-flex items-center gap-1 text-sm font-extrabold text-brand-black group-hover:text-brand-red transition"
               href="#kontakt">
               <span>Jetzt bewerben</span>
               <i class="w-4 h-4 group-hover:translate-x-1 transition-transform" data-lucide="arrow-right"></i>
             </a>
+            <button type="button" class="job-toggle inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-brand-black transition" aria-expanded="false">
+              <span>Mehr Infos</span>
+              <i class="w-4 h-4 transition-transform" data-lucide="chevron-down"></i>
+            </button>
           </div>
         </div>
 
         <!-- KARTE 3: Lehrstelle Detailhandel -->
-        <div
-          class="bg-white rounded-xl p-8 border-2 border-slate-200 hover:border-black transition-all shadow-sm hover:shadow-md flex flex-col justify-between group">
+        <div id="lehre-detailhandel"
+          class="job-card cursor-pointer scroll-mt-28 bg-white rounded-xl p-8 border-2 border-slate-200 hover:border-black transition-all shadow-sm hover:shadow-md flex flex-col justify-between group">
           <div class="space-y-4">
             <div class="flex items-start justify-between">
               <div>
@@ -1112,12 +1220,31 @@
                 am Kundenkontakt</span>
             </div>
           </div>
+          <!-- Zusatzinfos (klappen beim Anklicken auf). PLATZHALTER: Inhalte vom Kunden ergänzen. -->
+          <div class="job-details hidden mt-5 pt-5 border-t border-dashed border-slate-200 text-sm text-slate-600 space-y-3">
+            <div>
+              <h4 class="font-bold text-brand-black text-xs uppercase tracking-wider mb-1">Deine Aufgaben</h4>
+              <p><mark class="bg-yellow-100 px-1">Platzhalter: Aufgaben für „Lehre Detailhandelsfachmann/-frau“ folgen.</mark></p>
+            </div>
+            <div>
+              <h4 class="font-bold text-brand-black text-xs uppercase tracking-wider mb-1">Was du mitbringst</h4>
+              <p><mark class="bg-yellow-100 px-1">Platzhalter: Anforderungen folgen.</mark></p>
+            </div>
+            <div>
+              <h4 class="font-bold text-brand-black text-xs uppercase tracking-wider mb-1">Was wir dir bieten</h4>
+              <p><mark class="bg-yellow-100 px-1">Platzhalter: Angebot folgt.</mark></p>
+            </div>
+          </div>
           <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
             <a class="inline-flex items-center gap-1 text-sm font-extrabold text-brand-black group-hover:text-brand-red transition"
               href="#kontakt">
               <span>Jetzt bewerben</span>
               <i class="w-4 h-4 group-hover:translate-x-1 transition-transform" data-lucide="arrow-right"></i>
             </a>
+            <button type="button" class="job-toggle inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-brand-black transition" aria-expanded="false">
+              <span>Mehr Infos</span>
+              <i class="w-4 h-4 transition-transform" data-lucide="chevron-down"></i>
+            </button>
           </div>
         </div>
 
@@ -1179,7 +1306,7 @@
                 <i class="w-5 h-5" data-lucide="map-pin"></i>
               </div>
               <div class="text-sm">
-                <div class="font-extrabold text-brand-black">Meier Elektro AG</div>
+                <div class="font-extrabold text-brand-black">Meier Elektro</div>
                 <div class="text-slate-600">8450 Andelfingen / Winterthur &amp; Zürcher Weinland</div>
                 <a class="inline-flex items-center text-xs font-bold text-brand-red hover:underline mt-1"
                   href="https://www.google.com/maps/place/Meier+Elektro/@47.5944096,8.6746611,17z/data=!3m1!4b1!4m6!3m5!1s0x479a8334a3fca1b5:0x566dc8fbad116642!8m2!3d47.594406!4d8.677236!16s%2Fg%2F11cjwz7rvs?entry=ttu&g_ep=EgoyMDI2MDkyMy4wIKXMDSoASAFQAw%3D%3D"
@@ -1195,7 +1322,7 @@
                 <i class="w-5 h-5" data-lucide="wrench"></i>
               </div>
               <div class="text-sm">
-                <div class="font-extrabold text-brand-black">Elektroinstallation &amp; Büro</div>
+                <div class="font-extrabold text-brand-black">Elektroinstallation</div>
                 <div class="text-slate-600 text-xs">Mo–Fr 07:00–12:00 &amp; 13:00–17:00</div>
                 <a class="font-black text-brand-black hover:text-brand-red text-lg mt-0.5 inline-block tracking-tight"
                   href="tel:0523052200">
@@ -1210,7 +1337,7 @@
                 <i class="w-5 h-5 text-brand-yellow" data-lucide="shopping-bag"></i>
               </div>
               <div class="text-sm">
-                <div class="font-extrabold text-brand-black">Fachgeschäft / Haushaltsgeräte</div>
+                <div class="font-extrabold text-brand-black">Laden</div>
                 <div class="text-slate-600 text-xs">Mo–Fr 08:00–12:00 &amp; 13:30–18:30 | Sa 08:00–16:00</div>
                 <a class="font-black text-brand-black hover:text-brand-red text-base mt-0.5 inline-block"
                   href="tel:0523052205">
@@ -1227,9 +1354,14 @@
               </div>
               <div class="text-sm">
                 <div class="font-extrabold text-brand-black">E-Mail Anfragen</div>
-                <a class="font-semibold text-slate-700 hover:text-brand-red" href="mailto:info@meierelektro.ch">
-                  info@meierelektro.ch
-                </a>
+                <div class="mt-0.5 space-y-0.5">
+                  <div><span class="text-slate-500 text-xs">Installation:</span>
+                    <a class="font-semibold text-slate-700 hover:text-brand-red" href="mailto:info@meierelektro.ch">info@meierelektro.ch</a>
+                  </div>
+                  <div><span class="text-slate-500 text-xs">Laden:</span>
+                    <a class="font-semibold text-slate-700 hover:text-brand-red" href="mailto:laden@meierelektro.ch">laden@meierelektro.ch</a>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1270,10 +1402,10 @@
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5"
-                  for="telefon">Telefonnummer</label>
+                  for="telefon">Telefonnummer *</label>
                 <input
                   class="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-yellow focus:border-black bg-white"
-                  id="telefon" placeholder="079 123 45 67" type="tel" />
+                  id="telefon" placeholder="079 123 45 67" required="" type="tel" />
               </div>
             </div>
             <div>
@@ -1282,7 +1414,7 @@
               <select
                 class="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-yellow focus:border-black bg-white text-slate-800 font-medium"
                 id="bereich" required="">
-                <option value="installation">Elektroinstallation (Neu- / Umbau / Sanierung)</option>
+                <option value="installation">Elektroinstallation (Neu- / Umbau)</option>
                 <option value="laden">Fachgeschäft &amp; Haushaltsgeräte</option>
                 <option value="reparatur">Reparatur- / Kundenservice</option>
                 <option value="lehrstelle">Lehrstelle &amp; Schnupperlehre</option>
@@ -1315,6 +1447,29 @@
     </div>
   </section>
   <!-- ========================================================= -->
+  <!-- REFERENZ-GALERIE (öffnet sich beim Klick auf eine Referenz) -->
+  <!-- ========================================================= -->
+  <div class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/70 p-4" id="refModal" role="dialog"
+    aria-modal="true" aria-labelledby="refModalTitle">
+    <div class="relative bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto border-t-4 border-brand-yellow">
+      <button type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center z-10"
+        id="refModalClose" aria-label="Schliessen">
+        <i class="w-5 h-5" data-lucide="x"></i>
+      </button>
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-6 p-5 sm:p-6">
+        <div class="md:col-span-3 space-y-3">
+          <div class="aspect-[4/3] rounded-lg bg-neutral-100 overflow-hidden flex items-center justify-center" id="refMainImage"></div>
+          <div class="grid grid-cols-4 gap-2" id="refThumbs"></div>
+        </div>
+        <div class="md:col-span-2 md:border-l md:border-slate-200 md:pl-6 pt-2">
+          <p class="text-xs font-bold uppercase tracking-widest text-brand-red" id="refModalOrt"></p>
+          <h3 class="font-display font-black text-2xl text-brand-black mt-1 pr-8" id="refModalTitle"></h3>
+          <div class="text-sm text-slate-600 leading-relaxed mt-4 space-y-2" id="refModalText"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ========================================================= -->
   <!-- 7. FOOTER (Schweizer Typo mit Original Logo-Einbettung)   -->
   <!-- ========================================================= -->
   <footer class="bg-neutral-900 text-neutral-300 text-sm border-t-4 border-brand-yellow">
@@ -1328,7 +1483,7 @@
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPHULgkwrwBhYWNEG_cRUWIqTw5Y8QIkhqyMs_vUCm8PE-lNZFsUfGIGpTsS4CE13Ylj9prEsS6PsgYwf6T6yM6_8cOVQ8Is_njN-zkcIkITKjBHiXvjSmy95KLWg3HrtIrD01VZm37tkLMPUqKKq9_Sw9kgGhNZcsiSMMYONtm4fB5E3BZSx4BEZT_kRBQm0mPDgFYNcbQa7LMY9H_NeH_6sFuZTPoIxL50BQmM_NYz7zjtshwt-KC51HUm-r-sVYYgU" />
           </div>
           <p class="text-xs text-neutral-400 leading-relaxed">
-            Ihr traditionsreicher Schweizer Meisterbetrieb für sichere Elektroinstallationen, Gebäudeautomation und
+            Ihr traditionsreicher Familienbetrieb für sichere Elektroinstallationen, Gebäudeautomation und
             Haushaltsgeräte. «wenn es um Strom geht...» in Andelfingen und Region.
           </p>
           <div class="flex items-center space-x-3 pt-1">
@@ -1361,7 +1516,7 @@
           </h4>
           <div class="space-y-2 text-xs">
             <div class="p-2.5 rounded bg-neutral-800/90 border border-neutral-700">
-              <div class="text-neutral-400 font-medium">Büro &amp; Elektroinstallation:</div>
+              <div class="text-neutral-400 font-medium">Installation:</div>
               <a class="font-black text-white hover:text-brand-yellow transition text-sm tracking-tight"
                 href="tel:0523052200">
                 052 305 22 00
@@ -1369,7 +1524,7 @@
               <div class="text-[11px] text-neutral-400 mt-0.5">Mo–Fr 07:00–12:00 &amp; 13:00–17:00</div>
             </div>
             <div class="p-2.5 rounded bg-neutral-800/90 border border-neutral-700">
-              <div class="text-neutral-400 font-medium">Fachgeschäft / Laden:</div>
+              <div class="text-neutral-400 font-medium">Laden:</div>
               <a class="font-black text-white hover:text-brand-yellow transition text-sm tracking-tight"
                 href="tel:0523052205">
                 052 305 22 05
@@ -1385,12 +1540,13 @@
           </h4>
           <ul class="space-y-2 text-xs text-neutral-400">
             <li><a class="hover:text-brand-yellow transition" href="#home">Startseite</a></li>
-            <li><a class="hover:text-brand-yellow transition" href="#installationen">Elektroinstallationen &amp; Smart
-                Home</a></li>
-            <li><a class="hover:text-brand-yellow transition" href="#laden">Haushaltsgeräte &amp; Fachgeschäft</a></li>
-            <li><a class="hover:text-brand-yellow transition" href="#aktuell">Aktuelles aus dem Betrieb</a></li>
-            <li><a class="hover:text-brand-yellow transition" href="#lehrstellen">Lehrstellen &amp; Schnupperlehre</a>
-            </li>
+            <li><a class="hover:text-brand-yellow transition" href="#installationen">Elektroinstallation</a></li>
+            <li><a class="hover:text-brand-yellow transition" href="#laden">Laden</a></li>
+            <li><a class="hover:text-brand-yellow transition" href="ueber-uns.html">Über uns &amp; Geschichte</a></li>
+            <li><a class="hover:text-brand-yellow transition" href="team.html">Team</a></li>
+            <li><a class="hover:text-brand-yellow transition" href="#referenzen">Referenzen</a></li>
+            <li><a class="hover:text-brand-yellow transition" href="#aktuell">Aktuell</a></li>
+            <li><a class="hover:text-brand-yellow transition" href="#lehrstellen">Offene Stellen &amp; Lehre</a></li>
             <li><a class="hover:text-brand-yellow transition" href="#kontakt">Standort 8450 Andelfingen</a></li>
           </ul>
         </div>
@@ -1400,7 +1556,7 @@
             <span class="w-1.5 h-1.5 bg-brand-red rounded-full"></span> Verbandsmitglied
           </h4>
           <p class="text-xs text-neutral-400 leading-relaxed">
-            Mitglied von EIT.swiss (Elektro-Installations- und Telekommunikations-Verband der Schweiz).
+            Mitglied von EIT.swiss &amp; EIT.zürich.
           </p>
           <div
             class="inline-flex items-center gap-2 p-2.5 rounded bg-neutral-800 border border-neutral-700 text-xs text-white">
@@ -1415,7 +1571,7 @@
       <div
         class="pt-10 mt-10 border-t border-neutral-800 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-4">
         <div>
-          © <span id="currentYear"></span> Meier Elektro AG • 8450 Andelfingen. Alle Rechte vorbehalten.
+          © <span id="currentYear"></span> Meier Elektro • 8450 Andelfingen. Alle Rechte vorbehalten.
         </div>
         <div class="flex space-x-6">
           <a class="hover:text-brand-yellow transition" href="#">Impressum</a>
@@ -1450,7 +1606,7 @@
             href="tel:0523052200">
             <i class="w-3.5 h-3.5 text-brand-red" data-lucide="wrench"></i>
             <div>
-              <div>Büro / Montage</div>
+              <div>Installation</div>
               <div class="text-[10px] text-slate-500 font-normal">052 305 22 00</div>
             </div>
           </a>
@@ -1458,7 +1614,7 @@
             href="tel:0523052205">
             <i class="w-3.5 h-3.5 text-brand-black" data-lucide="shopping-bag"></i>
             <div>
-              <div>Fachgeschäft</div>
+              <div>Laden</div>
               <div class="text-[10px] text-slate-500 font-normal">052 305 22 05</div>
             </div>
           </a>
@@ -1507,52 +1663,11 @@
         <span class="text-[10px] font-semibold mt-1">Facebook</span>
       </a>
 
-      <!-- ========================================================= -->
-      <!-- JAVASCRIPT: Interaktionen & Icons                          -->
-      <!-- ========================================================= -->
-      <script>
-        // Initialize Lucide Icons
-        lucide.createIcons();
+    </div>
+  </div>
 
-        // Set Dynamic Year in Footer
-        document.getElementById('currentYear').textContent = new Date().getFullYear();
-
-        // Mobile Navigation Drawer Toggle
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-
-        if (mobileMenuBtn && mobileMenu) {
-          mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-          });
-
-          // Close menu on link click
-          const mobileLinks = document.querySelectorAll('.mobile-nav-link');
-          mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-              mobileMenu.classList.add('hidden');
-            });
-          });
-        }
-
-        // Mobile Call Action Dropdown Toggle
-        const callActionBtn = document.getElementById('callActionBtn');
-        const callDropdown = document.getElementById('callDropdown');
-
-        if (callActionBtn && callDropdown) {
-          callActionBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            callDropdown.classList.toggle('hidden');
-          });
-
-          // Close on outside click
-          document.addEventListener('click', (e) => {
-            if (!callDropdown.contains(e.target) && e.target !== callActionBtn) {
-              callDropdown.classList.add('hidden');
-            }
-          });
-        }
-      </script>
+  <!-- JavaScript: Icons, Menü, Diashow, Referenz-Galerie, Karriere-Karten -->
+  <script src="./js/site.js"></script>
 </body>
 
 </html>
