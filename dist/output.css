@@ -985,10 +985,6 @@ input:where([type='file']):focus {
   margin-top: 1rem;
 }
 
-.mt-5 {
-  margin-top: 1.25rem;
-}
-
 .mt-6 {
   margin-top: 1.5rem;
 }
@@ -1216,12 +1212,12 @@ input:where([type='file']):focus {
   cursor: default;
 }
 
-.cursor-pointer {
-  cursor: pointer;
-}
-
 .scroll-mt-28 {
   scroll-margin-top: 7rem;
+}
+
+.list-disc {
+  list-style-type: disc;
 }
 
 .grid-cols-1 {
@@ -1365,6 +1361,18 @@ input:where([type='file']):focus {
   margin-bottom: calc(0.25rem * var(--tw-space-y-reverse));
 }
 
+.space-y-1\.5 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.375rem * var(--tw-space-y-reverse));
+}
+
+.space-y-10 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(2.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(2.5rem * var(--tw-space-y-reverse));
+}
+
 .space-y-2 > :not([hidden]) ~ :not([hidden]) {
   --tw-space-y-reverse: 0;
   margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
@@ -1476,10 +1484,6 @@ input:where([type='file']):focus {
   border-top-width: 4px;
 }
 
-.border-dashed {
-  border-style: dashed;
-}
-
 .border-black\/20 {
   border-color: rgb(0 0 0 / 0.2);
 }
@@ -1562,6 +1566,10 @@ input:where([type='file']):focus {
 .bg-brand-yellow {
   --tw-bg-opacity: 1;
   background-color: rgb(255 230 0 / var(--tw-bg-opacity, 1));
+}
+
+.bg-brand-yellow\/60 {
+  background-color: rgb(255 230 0 / 0.6);
 }
 
 .bg-neutral-100 {
@@ -1749,6 +1757,11 @@ input:where([type='file']):focus {
   padding-bottom: 0.375rem;
 }
 
+.py-12 {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
 .py-16 {
   padding-top: 4rem;
   padding-bottom: 4rem;
@@ -1779,6 +1792,11 @@ input:where([type='file']):focus {
   padding-bottom: 0.875rem;
 }
 
+.py-8 {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
 .pb-10 {
   padding-bottom: 2.5rem;
 }
@@ -1801,6 +1819,10 @@ input:where([type='file']):focus {
 
 .pl-3 {
   padding-left: 0.75rem;
+}
+
+.pl-5 {
+  padding-left: 1.25rem;
 }
 
 .pr-8 {
@@ -1833,10 +1855,6 @@ input:where([type='file']):focus {
 
 .pt-4 {
   padding-top: 1rem;
-}
-
-.pt-5 {
-  padding-top: 1.25rem;
 }
 
 .pt-6 {
@@ -2044,6 +2062,10 @@ input:where([type='file']):focus {
 .text-white {
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+
+.underline {
+  text-decoration-line: underline;
 }
 
 .antialiased {
@@ -2304,11 +2326,6 @@ html {
   color: rgb(0 0 0 / var(--tw-text-opacity, 1));
 }
 
-.hover\:text-brand-black:hover {
-  --tw-text-opacity: 1;
-  color: rgb(17 17 17 / var(--tw-text-opacity, 1));
-}
-
 .hover\:text-brand-red:hover {
   --tw-text-opacity: 1;
   color: rgb(227 6 19 / var(--tw-text-opacity, 1));
@@ -2529,6 +2546,11 @@ html {
   .md\:border-slate-200 {
     --tw-border-opacity: 1;
     border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+  }
+
+  .md\:py-16 {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
   }
 
   .md\:py-24 {
