@@ -1568,10 +1568,6 @@ input:where([type='file']):focus {
   background-color: rgb(255 230 0 / var(--tw-bg-opacity, 1));
 }
 
-.bg-brand-yellow\/60 {
-  background-color: rgb(255 230 0 / 0.6);
-}
-
 .bg-neutral-100 {
   --tw-bg-opacity: 1;
   background-color: rgb(245 245 245 / var(--tw-bg-opacity, 1));
@@ -1690,11 +1686,6 @@ input:where([type='file']):focus {
 
 .p-8 {
   padding: 2rem;
-}
-
-.px-1 {
-  padding-left: 0.25rem;
-  padding-right: 0.25rem;
 }
 
 .px-1\.5 {
