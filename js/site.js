@@ -369,3 +369,123 @@
     });
   });
 })();
+
+// =========================================================
+// Instagram-Feed (Behold JSON-Feed, Darstellung im Stil der Seite)
+// =========================================================
+(function () {
+  'use strict';
+  var feedBox = document.getElementById('instagramFeed');
+  var fallback = document.getElementById('instagramFallback');
+  if (!feedBox) return;
+  var feedUrl = (feedBox.getAttribute('data-feed-url') || '').trim();
+  var anzahl = parseInt(feedBox.getAttribute('data-anzahl'), 10) || 8;
+  // Nur Behold-Feeds über HTTPS zulassen
+  if (!/^https:\/\/feeds\.behold\.so\/[A-Za-z0-9_-]+\/?$/.test(feedUrl)) return;
+
+  function sichereUrl(url, erlaubt) {
+    try {
+      var u = new URL(url);
+      if (u.protocol !== 'https:') return null;
+      return erlaubt.test(u.hostname) ? u.href : null;
+    } catch (e) { return null; }
+  }
+  var BILD_HOSTS = /(^|\.)behold\.pictures$|(^|\.)cdninstagram\.com$|(^|\.)fbcdn\.net$/;
+  var IG_HOSTS = /^(www\.)?instagram\.com$/;
+
+  function relativesDatum(iso) {
+    var t = Date.parse(iso);
+    if (isNaN(t)) return '';
+    var tage = Math.floor((Date.now() - t) / 86400000);
+    if (tage <= 0) return 'Heute';
+    if (tage === 1) return 'Gestern';
+    if (tage < 7) return 'Vor ' + tage + ' Tagen';
+    var wochen = Math.floor(tage / 7);
+    if (tage < 30) return wochen === 1 ? 'Vor 1 Woche' : 'Vor ' + wochen + ' Wochen';
+    return new Date(t).toLocaleDateString('de-CH', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  function bildVon(post) {
+    var s = post.sizes || {};
+    var kandidaten = [
+      s.medium && s.medium.mediaUrl,
+      s.large && s.large.mediaUrl,
+      post.mediaType === 'VIDEO' ? post.thumbnailUrl : post.mediaUrl,
+      post.thumbnailUrl
+    ];
+    for (var i = 0; i < kandidaten.length; i++) {
+      var u = kandidaten[i] && sichereUrl(kandidaten[i], BILD_HOSTS);
+      if (u) return u;
+    }
+    return null;
+  }
+
+  function karte(post, username) {
+    var link = sichereUrl(post.permalink, IG_HOSTS) || 'https://www.instagram.com/meierelektro/';
+    var bild = bildVon(post);
+    if (!bild) return null;
+    var text = (post.prunedCaption || post.caption || '').trim();
+
+    var a = el('a', 'bg-white rounded-lg border border-slate-200 overflow-hidden shadow-sm hover:border-black transition-all group flex flex-col');
+    a.href = link;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+
+    var kopf = el('div', 'p-3 flex items-center gap-2 border-b border-slate-100 text-xs bg-neutral-50/50');
+    kopf.appendChild(el('div', 'w-6 h-6 rounded-full bg-brand-yellow flex items-center justify-center font-bold text-[10px] text-black border border-black/20', 'ME'));
+    kopf.appendChild(el('span', 'font-bold text-slate-900', username || 'meierelektro'));
+    a.appendChild(kopf);
+
+    var bildBox = el('div', 'relative aspect-square bg-neutral-100 overflow-hidden');
+    var img = el('img', 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500');
+    img.src = bild;
+    img.alt = text ? text.slice(0, 120) : 'Instagram-Beitrag von Meier Elektro';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.referrerPolicy = 'no-referrer';
+    bildBox.appendChild(img);
+    if (post.mediaType === 'VIDEO' || post.isReel) {
+      bildBox.appendChild(el('div', 'absolute top-2.5 right-2.5 px-2 py-0.5 rounded text-[10px] font-black bg-brand-black text-white uppercase', 'Video'));
+    } else if (post.mediaType === 'CAROUSEL_ALBUM') {
+      bildBox.appendChild(el('div', 'absolute top-2.5 right-2.5 px-2 py-0.5 rounded text-[10px] font-black bg-brand-yellow text-brand-black uppercase', 'Album'));
+    }
+    a.appendChild(bildBox);
+
+    var fuss = el('div', 'p-4 flex-1 flex flex-col justify-between text-xs space-y-2');
+    if (text) fuss.appendChild(el('p', 'text-slate-600 leading-relaxed line-clamp-4', text));
+    var datum = relativesDatum(post.timestamp);
+    fuss.appendChild(el('div', 'pt-2 text-[11px] text-slate-400 font-medium', (datum ? datum + ' • ' : '') + 'Instagram'));
+    a.appendChild(fuss);
+    return a;
+  }
+
+  var abbruch = window.AbortController ? new AbortController() : null;
+  var zeitlimit = setTimeout(function () { if (abbruch) abbruch.abort(); }, 8000);
+
+  fetch(feedUrl, { signal: abbruch ? abbruch.signal : undefined, credentials: 'omit', referrerPolicy: 'no-referrer' })
+    .then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then(function (daten) {
+      // Behold liefert { username, posts: [...] } (neueres Format) oder direkt ein Array (älteres Format)
+      var posts = Array.isArray(daten) ? daten : (daten && daten.posts) || [];
+      var username = daten && daten.username;
+      var karten = posts.map(function (p) { return karte(p, username); })
+        .filter(Boolean)
+        .slice(0, anzahl);
+      if (!karten.length) return;
+      karten.forEach(function (k) { feedBox.appendChild(k); });
+      feedBox.classList.remove('hidden');
+      if (fallback) fallback.classList.add('hidden');
+    })
+    .catch(function () { /* Fallback bleibt sichtbar */ })
+    .then(function () { clearTimeout(zeitlimit); });
+})();
