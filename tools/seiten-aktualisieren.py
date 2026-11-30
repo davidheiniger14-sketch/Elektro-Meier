@@ -14,7 +14,7 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-UNTERSEITEN = ["ueber-uns.html", "geschichte.html", "team.html", "rundgang.html"]
+UNTERSEITEN = ["ueber-uns.html", "geschichte.html", "rundgang.html"]
 
 
 def ausschnitt(text, start, ende):
