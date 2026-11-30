@@ -4,17 +4,17 @@
 <head>
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <!-- Sicherheit: nur eigene Skripte, Styles, Schriften und Bilder (GitHub Pages erlaubt keine eigenen HTTP-Header) -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Über uns | Meier Elektro, 8450 Andelfingen</title>
   <meta name="description" content="Meier Elektro in Andelfingen: Familienbetrieb für Elektroinstallationen und Haushaltsgeräte.">
   <meta name="robots" content="noindex, nofollow">
   <!-- Seite noch nicht verlinkt: Inhalte vom Kunden folgen -->
   <meta name="author" content="Meier Elektro">
-  <link href="https://fonts.googleapis.com" rel="preconnect" />
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap"
-    rel="stylesheet" />
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Lucide Icons: feste Version, lokal abgelegt -->
+  <script src="./js/vendor/lucide-1.84.0.min.js"></script>
   <link href="./dist/output.css" rel="stylesheet">
   <link rel="icon" type="image/png" href="./img/favicon.png">
 </head>
@@ -68,13 +68,13 @@
           <div class="hidden lg:flex items-center space-x-4 text-neutral-300 text-[11px] shrink-0">
             <div class="flex items-center gap-2.5">
               <a class="hover:text-brand-yellow transition" href="https://www.instagram.com/meierelektro/"
-                target="_blank" title="Instagram">
-                <i class="w-3.5 h-3.5" data-lucide="instagram"></i>
+                target="_blank" rel="noopener noreferrer" title="Instagram">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
               </a>
               <a class="hover:text-brand-yellow transition"
-                href="https://www.facebook.com/people/Meier-Elektro-Andelfingen/61550765318964/" target="_blank"
+                href="https://www.facebook.com/people/Meier-Elektro-Andelfingen/61550765318964/" target="_blank" rel="noopener noreferrer"
                 title="Facebook">
-                <i class="w-3.5 h-3.5" data-lucide="facebook"></i>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
               </a>
             </div>
           </div>
@@ -163,8 +163,8 @@
           <a class="px-3 py-1.5 text-xs font-bold rounded bg-brand-yellow text-brand-black" href="index.html#kontakt">
             Kontakt
           </a>
-          <button aria-label="Menü öffnen"
-            class="p-2 rounded-md text-slate-700 hover:text-black hover:bg-slate-100 focus:outline-hidden"
+          <button type="button" aria-label="Menü öffnen"
+            class="p-2 rounded-md text-slate-700 hover:text-black hover:bg-slate-100 focus:outline-none"
             id="mobileMenuBtn">
             <i class="w-6 h-6" data-lucide="menu" id="menuIcon"></i>
           </button>
@@ -311,7 +311,7 @@
           <div class="flex items-center space-x-3 pt-1">
             <!-- Instagram Button mit Inline-SVG -->
             <a class="w-8 h-8 rounded bg-neutral-800 hover:bg-brand-yellow hover:text-black text-neutral-300 flex items-center justify-center transition"
-              href="https://www.instagram.com/meierelektro/" target="_blank" title="Instagram">
+              href="https://www.instagram.com/meierelektro/" target="_blank" rel="noopener noreferrer" title="Instagram">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
                 <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
@@ -322,7 +322,7 @@
 
             <!-- Facebook Button mit Inline-SVG -->
             <a class="w-8 h-8 rounded bg-neutral-800 hover:bg-brand-yellow hover:text-black text-neutral-300 flex items-center justify-center transition"
-              href="https://www.facebook.com/people/Meier-Elektro-Andelfingen/61550765318964/" target="_blank"
+              href="https://www.facebook.com/people/Meier-Elektro-Andelfingen/61550765318964/" target="_blank" rel="noopener noreferrer"
               title="Facebook">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
@@ -410,12 +410,12 @@
     <div class="grid grid-cols-5 items-center text-center gap-1">
       <!-- Anruf mit schnellem Modal/Toggle für Laden oder Büro -->
       <div class="relative">
-        <button
+        <button type="button"
           class="tap-highlight-transparent flex flex-col items-center justify-center w-full py-1 text-slate-800 hover:text-black"
           id="callActionBtn">
-          <div class="w-8 h-8 rounded-full bg-brand-yellow text-brand-black flex items-center justify-center shadow-xs">
+          <span class="w-8 h-8 rounded-full bg-brand-yellow text-brand-black flex items-center justify-center shadow-sm">
             <i class="w-4 h-4" data-lucide="phone-call"></i>
-          </div>
+          </span>
           <span class="text-[10px] font-bold mt-1">Anruf</span>
         </button>
         <!-- Anruf Dropdown Popup (Laden / Büro) -->
@@ -452,7 +452,7 @@
       <!-- Route / Karte -->
       <a class="tap-highlight-transparent flex flex-col items-center justify-center py-1 text-slate-700 hover:text-black"
         href="https://www.google.com/maps/place/Meier+Elektro/@47.5944096,8.6746611,17z/data=!3m1!4b1!4m6!3m5!1s0x479a8334a3fca1b5:0x566dc8fbad116642!8m2!3d47.594406!4d8.677236!16s%2Fg%2F11cjwz7rvs?entry=ttu&g_ep=EgoyMDI2MDkyMy4wIKXMDSoASAFQAw%3D%3D"
-        target="_blank">
+        target="_blank" rel="noopener noreferrer">
         <div class="w-8 h-8 rounded-full bg-neutral-100 flex items-center justify-center">
           <i class="w-4 h-4 text-slate-800" data-lucide="map-pin"></i>
         </div>
@@ -460,7 +460,7 @@
       </a>
       <!-- Instagram -->
       <a class="tap-highlight-transparent flex flex-col items-center justify-center py-1 text-slate-700 hover:text-brand-red"
-        href="https://www.instagram.com/meierelektro/" target="_blank">
+        href="https://www.instagram.com/meierelektro/" target="_blank" rel="noopener noreferrer">
         <div class="w-8 h-8 rounded-full bg-neutral-100 flex items-center justify-center">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-slate-800">
@@ -474,7 +474,7 @@
 
       <!-- Facebook -->
       <a class="tap-highlight-transparent flex flex-col items-center justify-center py-1 text-slate-700 hover:text-black"
-        href="https://www.facebook.com/people/Meier-Elektro-Andelfingen/61550765318964/" target="_blank">
+        href="https://www.facebook.com/people/Meier-Elektro-Andelfingen/61550765318964/" target="_blank" rel="noopener noreferrer">
         <div class="w-8 h-8 rounded-full bg-neutral-100 flex items-center justify-center">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-slate-800">

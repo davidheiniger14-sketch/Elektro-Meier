@@ -3,6 +3,14 @@
 <html class="scroll-smooth" lang="de-CH">
 
 <head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Meier Elektro - wenn es um Strom geht... | 8450 Andelfingen</title>
+  <!-- Sicherheit: nur eigene Skripte, Styles, Schriften und Bilder (GitHub Pages erlaubt keine eigenen HTTP-Header) -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
   <!-- Basis SEO für Google -->
   <meta name="description"
     content="Meier Elektro in Andelfingen: Ihr Meisterbetrieb für Elektroinstallationen, Smart Home, Photovoltaik und Verkauf von erstklassigen Haushaltsgeräten.">
@@ -15,28 +23,17 @@
   <meta property="og:description"
     content="Fachbetrieb für Elektroinstallationen, Gebäudeautomation und Haushaltsgeräte im Zürcher Weinland.">
   <meta property="og:url" content="https://www.meierelektro.ch/">
-  <meta property="og:image" content="https://meierelektro.ch/Kontakt/">
+  <meta property="og:image" content="https://www.meierelektro.ch/img/logo-meier-elektro.png">
+  <meta property="og:image:alt" content="Logo Meier Elektro, 8450 Andelfingen">
+  <meta property="og:locale" content="de_CH">
   <meta property="og:site_name" content="Meier Elektro">
 
-  <!-- Sprach-Deklaration für Suchmaschinen (Zusatz) -->
-  <meta http-equiv="content-language" content="de-CH">
-  <meta charset="utf-8" />
-  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <title>Meier Elektro - wenn es um Strom geht... | 8450 Andelfingen</title>
-  <!-- Google Fonts: Inter font for Swiss modernist aesthetic -->
-  <link href="https://fonts.googleapis.com" rel="preconnect" />
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap"
-    rel="stylesheet" />
-  <!-- Tailwind CSS CDN with plugins -->
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Lucide Icons: feste Version, lokal abgelegt -->
+  <script src="./js/vendor/lucide-1.84.0.min.js"></script>
 
+  <link rel="preload" href="./fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link href="./dist/output.css" rel="stylesheet">
   <link rel="icon" type="image/png" href="./img/favicon.png">
-
-  </style>
 </head>
 
 <body
@@ -90,13 +87,13 @@
           <div class="hidden lg:flex items-center space-x-4 text-neutral-300 text-[11px] shrink-0">
             <div class="flex items-center gap-2.5">
               <a class="hover:text-brand-yellow transition" href="https://www.instagram.com/meierelektro/"
-                target="_blank" title="Instagram">
-                <i class="w-3.5 h-3.5" data-lucide="instagram"></i>
+                target="_blank" rel="noopener noreferrer" title="Instagram">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
               </a>
               <a class="hover:text-brand-yellow transition"
-                href="https://www.facebook.com/people/Meier-Elektro-Andelfingen/61550765318964/" target="_blank"
+                href="https://www.facebook.com/people/Meier-Elektro-Andelfingen/61550765318964/" target="_blank" rel="noopener noreferrer"
                 title="Facebook">
-                <i class="w-3.5 h-3.5" data-lucide="facebook"></i>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
               </a>
             </div>
           </div>
@@ -183,8 +180,8 @@
           <a class="px-3 py-1.5 text-xs font-bold rounded bg-brand-yellow text-brand-black" href="#kontakt">
             Kontakt
           </a>
-          <button aria-label="Menü öffnen"
-            class="p-2 rounded-md text-slate-700 hover:text-black hover:bg-slate-100 focus:outline-hidden"
+          <button type="button" aria-label="Menü öffnen"
+            class="p-2 rounded-md text-slate-700 hover:text-black hover:bg-slate-100 focus:outline-none"
             id="mobileMenuBtn">
             <i class="w-6 h-6" data-lucide="menu" id="menuIcon"></i>
           </button>
@@ -285,7 +282,7 @@
           </div>
           <!-- Call to Action Buttons: Primär Gelb, Sekundär Clean Weiß mit Kontur -->
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-3">
-            <a class="inline-flex items-center justify-center px-6 py-3.5 text-base font-extrabold rounded-md text-brand-black bg-brand-yellow hover:bg-brand-yellowHover transition duration-150 shadow-xs hover:shadow group"
+            <a class="inline-flex items-center justify-center px-6 py-3.5 text-base font-extrabold rounded-md text-brand-black bg-brand-yellow hover:bg-brand-yellowHover transition duration-150 shadow-sm hover:shadow group"
               href="#kontakt">
               <span>Kontakt aufnehmen</span>
               <i class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" data-lucide="arrow-right"></i>
@@ -324,7 +321,7 @@
             <!-- Haupt-Visual Card mit subtiler Gelb-Rot Umrandung -->
             <div class="relative rounded-xl overflow-hidden shadow-xl border border-slate-200 bg-white">
               <div class="h-64 sm:h-80 w-full relative bg-neutral-900 overflow-hidden" id="heroSlideshow"
-                aria-roledescription="Diashow" aria-label="Bilder von Meier Elektro">
+                role="region" aria-roledescription="Diashow" aria-label="Bilder von Meier Elektro">
                 <!-- Bilder-Diashow: weitere Bilder einfach als .hero-slide ergänzen (Bilder in img/fotos/) -->
                 <div class="hero-slide absolute inset-0 opacity-100 transition-opacity duration-700">
                   <img src="./img/fotos/diashow-1-gebaeude-photovoltaik.jpg" alt="Geschäftshaus von Meier Elektro mit Photovoltaik-Anlage, aus der Luft" class="w-full h-full object-cover" />
@@ -412,7 +409,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
         <!-- Bereich 1: Elektroinstallationen (Neu- & Umbauten) -->
         <div
-          class="bg-white rounded-xl border border-slate-200 hover:border-black transition-all shadow-xs hover:shadow-md overflow-hidden flex flex-col"
+          class="bg-white rounded-xl border border-slate-200 hover:border-black transition-all shadow-sm hover:shadow-md overflow-hidden flex flex-col"
           id="installationen">
           <!-- Card Header mit rotem Akzentstreifen oben -->
           <div class="h-2 bg-brand-red w-full"></div>
@@ -508,7 +505,7 @@
                 <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Installation</div>
                 <div class="text-xs text-slate-700 font-semibold mt-0.5">Mo–Fr 07:00–12:00 &amp; 13:00–17:00</div>
               </div>
-              <a class="inline-flex items-center justify-center px-4 py-2.5 rounded-md bg-brand-yellow hover:bg-brand-yellowHover text-brand-black text-xs font-extrabold transition shadow-xs"
+              <a class="inline-flex items-center justify-center px-4 py-2.5 rounded-md bg-brand-yellow hover:bg-brand-yellowHover text-brand-black text-xs font-extrabold transition shadow-sm"
                 href="tel:0523052200">
                 <i class="w-3.5 h-3.5 mr-1.5" data-lucide="phone"></i> 052 305 22 00
               </a>
@@ -517,7 +514,7 @@
         </div>
         <!-- Bereich 2: Fachgeschäft & Haushaltsgeräte -->
         <div
-          class="bg-white rounded-xl border border-slate-200 hover:border-black transition-all shadow-xs hover:shadow-md overflow-hidden flex flex-col"
+          class="bg-white rounded-xl border border-slate-200 hover:border-black transition-all shadow-sm hover:shadow-md overflow-hidden flex flex-col"
           id="laden">
           <!-- Card Header mit gelbem Akzentstreifen oben -->
           <div class="h-2 bg-brand-yellow w-full"></div>
@@ -622,14 +619,14 @@
         <!-- Galerie: data-bilder = bis zu 4 Bildpfade mit Komma getrennt, data-text = Beschreibung -->
         <button type="button" data-bilder="" data-text=""
           class="ref-card text-left w-full bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group focus:outline-none focus:ring-2 focus:ring-brand-yellow">
-          <div
+          <span
             class="w-10 h-10 rounded bg-neutral-50 border border-slate-100 flex items-center justify-center shrink-0 text-slate-500 group-hover:bg-red-50 group-hover:text-brand-red transition">
             <i data-lucide="landmark" class="w-5 h-5"></i>
-          </div>
-          <div class="pt-0.5 flex-1">
+          </span>
+          <span class="block pt-0.5 flex-1">
             <span class="ref-title block font-extrabold text-brand-black text-sm leading-snug">Gemeinde Andelfingen & Kleinandelfingen</span>
             <span class="ref-ort block text-xs text-slate-500 mt-1">Öffentliche Hand</span>
-          </div>
+          </span>
           <i class="w-4 h-4 text-slate-300 group-hover:text-brand-red transition shrink-0 mt-1" data-lucide="images"></i>
         </button>
 
@@ -637,14 +634,14 @@
         <!-- Galerie: data-bilder = bis zu 4 Bildpfade mit Komma getrennt, data-text = Beschreibung -->
         <button type="button" data-bilder="" data-text=""
           class="ref-card text-left w-full bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group focus:outline-none focus:ring-2 focus:ring-brand-yellow">
-          <div
+          <span
             class="w-10 h-10 rounded bg-neutral-50 border border-slate-100 flex items-center justify-center shrink-0 text-slate-500 group-hover:bg-red-50 group-hover:text-brand-red transition">
             <i data-lucide="droplets" class="w-5 h-5"></i>
-          </div>
-          <div class="pt-0.5 flex-1">
+          </span>
+          <span class="block pt-0.5 flex-1">
             <span class="ref-title block font-extrabold text-brand-black text-sm leading-snug">Fink Sanitär + Heizung</span>
             <span class="ref-ort block text-xs text-slate-500 mt-1">Kleinandelfingen</span>
-          </div>
+          </span>
           <i class="w-4 h-4 text-slate-300 group-hover:text-brand-red transition shrink-0 mt-1" data-lucide="images"></i>
         </button>
 
@@ -652,14 +649,14 @@
         <!-- Galerie: data-bilder = bis zu 4 Bildpfade mit Komma getrennt, data-text = Beschreibung -->
         <button type="button" data-bilder="" data-text=""
           class="ref-card text-left w-full bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group focus:outline-none focus:ring-2 focus:ring-brand-yellow">
-          <div
+          <span
             class="w-10 h-10 rounded bg-neutral-50 border border-slate-100 flex items-center justify-center shrink-0 text-slate-500 group-hover:bg-red-50 group-hover:text-brand-red transition">
             <i data-lucide="shopping-cart" class="w-5 h-5"></i>
-          </div>
-          <div class="pt-0.5 flex-1">
+          </span>
+          <span class="block pt-0.5 flex-1">
             <span class="ref-title block font-extrabold text-brand-black text-sm leading-snug">Landi</span>
             <span class="ref-ort block text-xs text-slate-500 mt-1">Marthalen</span>
-          </div>
+          </span>
           <i class="w-4 h-4 text-slate-300 group-hover:text-brand-red transition shrink-0 mt-1" data-lucide="images"></i>
         </button>
 
@@ -667,14 +664,14 @@
         <!-- Galerie: data-bilder = bis zu 4 Bildpfade mit Komma getrennt, data-text = Beschreibung -->
         <button type="button" data-bilder="" data-text=""
           class="ref-card text-left w-full bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group focus:outline-none focus:ring-2 focus:ring-brand-yellow">
-          <div
+          <span
             class="w-10 h-10 rounded bg-neutral-50 border border-slate-100 flex items-center justify-center shrink-0 text-slate-500 group-hover:bg-red-50 group-hover:text-brand-red transition">
             <i data-lucide="store" class="w-5 h-5"></i>
-          </div>
-          <div class="pt-0.5 flex-1">
+          </span>
+          <span class="block pt-0.5 flex-1">
             <span class="ref-title block font-extrabold text-brand-black text-sm leading-snug">Volg</span>
             <span class="ref-ort block text-xs text-slate-500 mt-1">Trüllikon</span>
-          </div>
+          </span>
           <i class="w-4 h-4 text-slate-300 group-hover:text-brand-red transition shrink-0 mt-1" data-lucide="images"></i>
         </button>
 
@@ -682,14 +679,14 @@
         <!-- Galerie: data-bilder = bis zu 4 Bildpfade mit Komma getrennt, data-text = Beschreibung -->
         <button type="button" data-bilder="" data-text=""
           class="ref-card text-left w-full bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group focus:outline-none focus:ring-2 focus:ring-brand-yellow">
-          <div
+          <span
             class="w-10 h-10 rounded bg-neutral-50 border border-slate-100 flex items-center justify-center shrink-0 text-slate-500 group-hover:bg-red-50 group-hover:text-brand-red transition">
             <i data-lucide="waves" class="w-5 h-5"></i>
-          </div>
-          <div class="pt-0.5 flex-1">
+          </span>
+          <span class="block pt-0.5 flex-1">
             <span class="ref-title block font-extrabold text-brand-black text-sm leading-snug">Hallen- und Freibad</span>
             <span class="ref-ort block text-xs text-slate-500 mt-1">Rheinau</span>
-          </div>
+          </span>
           <i class="w-4 h-4 text-slate-300 group-hover:text-brand-red transition shrink-0 mt-1" data-lucide="images"></i>
         </button>
 
@@ -697,14 +694,14 @@
         <!-- Galerie: data-bilder = bis zu 4 Bildpfade mit Komma getrennt, data-text = Beschreibung -->
         <button type="button" data-bilder="" data-text=""
           class="ref-card text-left w-full bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group focus:outline-none focus:ring-2 focus:ring-brand-yellow">
-          <div
+          <span
             class="w-10 h-10 rounded bg-neutral-50 border border-slate-100 flex items-center justify-center shrink-0 text-slate-500 group-hover:bg-red-50 group-hover:text-brand-red transition">
             <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-          </div>
-          <div class="pt-0.5 flex-1">
+          </span>
+          <span class="block pt-0.5 flex-1">
             <span class="ref-title block font-extrabold text-brand-black text-sm leading-snug">Denner</span>
             <span class="ref-ort block text-xs text-slate-500 mt-1">Kleinandelfingen</span>
-          </div>
+          </span>
           <i class="w-4 h-4 text-slate-300 group-hover:text-brand-red transition shrink-0 mt-1" data-lucide="images"></i>
         </button>
 
@@ -712,14 +709,14 @@
         <!-- Galerie: data-bilder = bis zu 4 Bildpfade mit Komma getrennt, data-text = Beschreibung -->
         <button type="button" data-bilder="" data-text=""
           class="ref-card text-left w-full bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group focus:outline-none focus:ring-2 focus:ring-brand-yellow">
-          <div
+          <span
             class="w-10 h-10 rounded bg-neutral-50 border border-slate-100 flex items-center justify-center shrink-0 text-slate-500 group-hover:bg-red-50 group-hover:text-brand-red transition">
             <i data-lucide="factory" class="w-5 h-5"></i>
-          </div>
-          <div class="pt-0.5 flex-1">
+          </span>
+          <span class="block pt-0.5 flex-1">
             <span class="ref-title block font-extrabold text-brand-black text-sm leading-snug">Andair AG</span>
             <span class="ref-ort block text-xs text-slate-500 mt-1">Andelfingen</span>
-          </div>
+          </span>
           <i class="w-4 h-4 text-slate-300 group-hover:text-brand-red transition shrink-0 mt-1" data-lucide="images"></i>
         </button>
 
@@ -727,14 +724,14 @@
         <!-- Galerie: data-bilder = bis zu 4 Bildpfade mit Komma getrennt, data-text = Beschreibung -->
         <button type="button" data-bilder="" data-text=""
           class="ref-card text-left w-full bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group focus:outline-none focus:ring-2 focus:ring-brand-yellow">
-          <div
+          <span
             class="w-10 h-10 rounded bg-neutral-50 border border-slate-100 flex items-center justify-center shrink-0 text-slate-500 group-hover:bg-red-50 group-hover:text-brand-red transition">
             <i data-lucide="building-2" class="w-5 h-5"></i>
-          </div>
-          <div class="pt-0.5 flex-1">
+          </span>
+          <span class="block pt-0.5 flex-1">
             <span class="ref-title block font-extrabold text-brand-black text-sm leading-snug">Badertscher Handels- und Invest AG</span>
             <span class="ref-ort block text-xs text-slate-500 mt-1">Kleinandelfingen</span>
-          </div>
+          </span>
           <i class="w-4 h-4 text-slate-300 group-hover:text-brand-red transition shrink-0 mt-1" data-lucide="images"></i>
         </button>
 
@@ -742,14 +739,14 @@
         <!-- Galerie: data-bilder = bis zu 4 Bildpfade mit Komma getrennt, data-text = Beschreibung -->
         <button type="button" data-bilder="" data-text=""
           class="ref-card text-left w-full bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4 hover:border-brand-red hover:shadow-md transition group focus:outline-none focus:ring-2 focus:ring-brand-yellow">
-          <div
+          <span
             class="w-10 h-10 rounded bg-neutral-50 border border-slate-100 flex items-center justify-center shrink-0 text-slate-500 group-hover:bg-red-50 group-hover:text-brand-red transition">
             <i data-lucide="heart-pulse" class="w-5 h-5"></i>
-          </div>
-          <div class="pt-0.5 flex-1">
+          </span>
+          <span class="block pt-0.5 flex-1">
             <span class="ref-title block font-extrabold text-brand-black text-sm leading-snug">Alters- und Pflegeheim "Rosengarten"</span>
             <span class="ref-ort block text-xs text-slate-500 mt-1">Kleinandelfingen</span>
-          </div>
+          </span>
           <i class="w-4 h-4 text-slate-300 group-hover:text-brand-red transition shrink-0 mt-1" data-lucide="images"></i>
         </button>
 
@@ -777,7 +774,7 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
         <div>
           <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-brand-red mb-2">
-            <i class="w-4 h-4" data-lucide="instagram"></i> Live-Einblicke bei Meier Elektro
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg> Live-Einblicke bei Meier Elektro
           </div>
           <h2 class="font-display font-black text-3xl sm:text-4xl text-brand-black tracking-tight">
             Aktuell aus unserem Betrieb
@@ -797,7 +794,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <!-- Post 1: Lehrabschluss -->
         <article
-          class="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-xs hover:border-black transition-all group flex flex-col">
+          class="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-sm hover:border-black transition-all group flex flex-col">
           <div
             class="p-3 flex items-center justify-between border-b border-slate-100 text-xs text-slate-500 bg-neutral-50/50">
             <div class="flex items-center gap-2">
@@ -807,7 +804,7 @@
               </div>
               <span class="font-bold text-slate-900">meierelektro</span>
             </div>
-            <i class="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-red transition" data-lucide="instagram"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-red transition" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
           </div>
           <div class="relative aspect-square bg-neutral-900 overflow-hidden">
             <svg class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" fill="none"
@@ -848,7 +845,7 @@
         </article>
         <!-- Post 2: Neues Service-Fahrzeug -->
         <article
-          class="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-xs hover:border-black transition-all group flex flex-col">
+          class="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-sm hover:border-black transition-all group flex flex-col">
           <div
             class="p-3 flex items-center justify-between border-b border-slate-100 text-xs text-slate-500 bg-neutral-50/50">
             <div class="flex items-center gap-2">
@@ -858,7 +855,7 @@
               </div>
               <span class="font-bold text-slate-900">meierelektro</span>
             </div>
-            <i class="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-red transition" data-lucide="instagram"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-red transition" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
           </div>
           <div class="relative aspect-square bg-neutral-900 overflow-hidden">
             <svg class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" fill="none"
@@ -902,7 +899,7 @@
         </article>
         <!-- Post 3: Projekt Photovoltaik & Smart Home -->
         <article
-          class="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-xs hover:border-black transition-all group flex flex-col">
+          class="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-sm hover:border-black transition-all group flex flex-col">
           <div
             class="p-3 flex items-center justify-between border-b border-slate-100 text-xs text-slate-500 bg-neutral-50/50">
             <div class="flex items-center gap-2">
@@ -912,7 +909,7 @@
               </div>
               <span class="font-bold text-slate-900">meierelektro</span>
             </div>
-            <i class="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-red transition" data-lucide="instagram"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-red transition" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
           </div>
           <div class="relative aspect-square bg-neutral-900 overflow-hidden">
             <svg class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" fill="none"
@@ -953,7 +950,7 @@
         </article>
         <!-- Post 4: Fachgeschäft / Neuheiten V-ZUG & Miele -->
         <article
-          class="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-xs hover:border-black transition-all group flex flex-col">
+          class="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-sm hover:border-black transition-all group flex flex-col">
           <div
             class="p-3 flex items-center justify-between border-b border-slate-100 text-xs text-slate-500 bg-neutral-50/50">
             <div class="flex items-center gap-2">
@@ -963,7 +960,7 @@
               </div>
               <span class="font-bold text-slate-900">meierelektro</span>
             </div>
-            <i class="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-red transition" data-lucide="instagram"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-red transition" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
           </div>
           <div class="relative aspect-square bg-neutral-900 overflow-hidden">
             <svg class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" fill="none"
@@ -1205,7 +1202,7 @@
                 <div class="text-slate-600">8450 Andelfingen / Winterthur &amp; Zürcher Weinland</div>
                 <a class="inline-flex items-center text-xs font-bold text-brand-red hover:underline mt-1"
                   href="https://www.google.com/maps/place/Meier+Elektro/@47.5944096,8.6746611,17z/data=!3m1!4b1!4m6!3m5!1s0x479a8334a3fca1b5:0x566dc8fbad116642!8m2!3d47.594406!4d8.677236!16s%2Fg%2F11cjwz7rvs?entry=ttu&g_ep=EgoyMDI2MDkyMy4wIKXMDSoASAFQAw%3D%3D"
-                  target="_blank">
+                  target="_blank" rel="noopener noreferrer">
                   In Google Maps öffnen <i class="w-3 h-3 ml-1" data-lucide="external-link"></i>
                 </a>
               </div>
@@ -1262,7 +1259,7 @@
           </div>
         </div>
         <!-- Rechte Spalte: Responsives Kontaktformular -->
-        <div class="lg:col-span-7 bg-white p-6 sm:p-10 rounded-xl border-2 border-slate-200 shadow-xs">
+        <div class="lg:col-span-7 bg-white p-6 sm:p-10 rounded-xl border-2 border-slate-200 shadow-sm">
           <h3 class="font-display font-black text-xl sm:text-2xl text-brand-black mb-1">
             Nachricht senden
           </h3>
@@ -1284,7 +1281,7 @@
                 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5"
                   for="vorname">Vorname *</label>
                 <input
-                  class="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-yellow focus:border-black bg-white"
+                  class="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-yellow focus:border-black bg-white"
                   id="vorname" name="vorname" autocomplete="given-name" maxlength="60" placeholder="Hans" required=""
                   type="text" aria-describedby="vorname-error" />
                 <p class="field-error hidden mt-1 text-xs font-semibold text-brand-red" id="vorname-error"></p>
@@ -1293,7 +1290,7 @@
                 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5"
                   for="nachname">Nachname *</label>
                 <input
-                  class="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-yellow focus:border-black bg-white"
+                  class="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-yellow focus:border-black bg-white"
                   id="nachname" name="nachname" autocomplete="family-name" maxlength="60" placeholder="Muster"
                   required="" type="text" aria-describedby="nachname-error" />
                 <p class="field-error hidden mt-1 text-xs font-semibold text-brand-red" id="nachname-error"></p>
@@ -1304,7 +1301,7 @@
                 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5" for="email">E-Mail
                   Adresse *</label>
                 <input
-                  class="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-yellow focus:border-black bg-white"
+                  class="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-yellow focus:border-black bg-white"
                   id="email" name="email" autocomplete="email" maxlength="120" placeholder="hans.muster@bluewin.ch"
                   required="" type="email" aria-describedby="email-error" />
                 <p class="field-error hidden mt-1 text-xs font-semibold text-brand-red" id="email-error"></p>
@@ -1313,7 +1310,7 @@
                 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5"
                   for="telefon">Telefonnummer *</label>
                 <input
-                  class="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-yellow focus:border-black bg-white"
+                  class="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-yellow focus:border-black bg-white"
                   id="telefon" name="telefon" autocomplete="tel" maxlength="30" placeholder="079 123 45 67"
                   required="" type="tel" aria-describedby="telefon-error" />
                 <p class="field-error hidden mt-1 text-xs font-semibold text-brand-red" id="telefon-error"></p>
@@ -1323,7 +1320,7 @@
               <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5"
                 for="bereich">Anliegen / Bereich *</label>
               <select
-                class="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-yellow focus:border-black bg-white text-slate-800 font-medium"
+                class="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-yellow focus:border-black bg-white text-slate-800 font-medium"
                 id="bereich" name="bereich" required="">
                 <option value="installation">Elektroinstallation (Neu- / Umbau)</option>
                 <option value="laden">Fachgeschäft &amp; Haushaltsgeräte</option>
@@ -1336,7 +1333,7 @@
               <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5" for="nachricht">Ihre
                 Nachricht *</label>
               <textarea
-                class="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-yellow focus:border-black bg-white"
+                class="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-yellow focus:border-black bg-white"
                 id="nachricht" name="nachricht" maxlength="3000" placeholder="Beschreiben Sie kurz Ihr Projekt oder Ihr Anliegen..."
                 required="" rows="4" aria-describedby="nachricht-error"></textarea>
               <p class="field-error hidden mt-1 text-xs font-semibold text-brand-red" id="nachricht-error"></p>
@@ -1347,12 +1344,12 @@
                   name="datenschutz" value="ja" required="" type="checkbox" aria-describedby="datenschutz-error" />
                 <label class="text-xs text-slate-600" for="datenschutz">Ich willige ein, dass meine Angaben zur
                   Kontaktaufnahme verarbeitet werden (siehe <a class="underline hover:text-brand-red"
-                    href="./datenschutz.html" target="_blank">Datenschutzerklärung</a>).</label>
+                    href="./datenschutz.html" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a>).</label>
               </div>
               <p class="field-error hidden mt-1 text-xs font-semibold text-brand-red" id="datenschutz-error"></p>
             </div>
             <button id="kontaktSubmit"
-              class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded bg-brand-yellow hover:bg-brand-yellowHover text-brand-black font-black text-sm transition duration-150 shadow-xs focus:ring-2 focus:ring-offset-2 focus:ring-brand-yellow disabled:opacity-60 disabled:cursor-not-allowed"
+              class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded bg-brand-yellow hover:bg-brand-yellowHover text-brand-black font-black text-sm transition duration-150 shadow-sm focus:ring-2 focus:ring-offset-2 focus:ring-brand-yellow disabled:opacity-60 disabled:cursor-not-allowed"
               type="submit">
               <span id="kontaktSubmitText">Nachricht absenden</span>
               <i class="w-4 h-4 ml-2" data-lucide="send"></i>
@@ -1407,7 +1404,7 @@
           <div class="flex items-center space-x-3 pt-1">
             <!-- Instagram Button mit Inline-SVG -->
             <a class="w-8 h-8 rounded bg-neutral-800 hover:bg-brand-yellow hover:text-black text-neutral-300 flex items-center justify-center transition"
-              href="https://www.instagram.com/meierelektro/" target="_blank" title="Instagram">
+              href="https://www.instagram.com/meierelektro/" target="_blank" rel="noopener noreferrer" title="Instagram">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
                 <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
@@ -1418,7 +1415,7 @@
 
             <!-- Facebook Button mit Inline-SVG -->
             <a class="w-8 h-8 rounded bg-neutral-800 hover:bg-brand-yellow hover:text-black text-neutral-300 flex items-center justify-center transition"
-              href="https://www.facebook.com/people/Meier-Elektro-Andelfingen/61550765318964/" target="_blank"
+              href="https://www.facebook.com/people/Meier-Elektro-Andelfingen/61550765318964/" target="_blank" rel="noopener noreferrer"
               title="Facebook">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
@@ -1505,12 +1502,12 @@
     <div class="grid grid-cols-5 items-center text-center gap-1">
       <!-- Anruf mit schnellem Modal/Toggle für Laden oder Büro -->
       <div class="relative">
-        <button
+        <button type="button"
           class="tap-highlight-transparent flex flex-col items-center justify-center w-full py-1 text-slate-800 hover:text-black"
           id="callActionBtn">
-          <div class="w-8 h-8 rounded-full bg-brand-yellow text-brand-black flex items-center justify-center shadow-xs">
+          <span class="w-8 h-8 rounded-full bg-brand-yellow text-brand-black flex items-center justify-center shadow-sm">
             <i class="w-4 h-4" data-lucide="phone-call"></i>
-          </div>
+          </span>
           <span class="text-[10px] font-bold mt-1">Anruf</span>
         </button>
         <!-- Anruf Dropdown Popup (Laden / Büro) -->
@@ -1547,7 +1544,7 @@
       <!-- Route / Karte -->
       <a class="tap-highlight-transparent flex flex-col items-center justify-center py-1 text-slate-700 hover:text-black"
         href="https://www.google.com/maps/place/Meier+Elektro/@47.5944096,8.6746611,17z/data=!3m1!4b1!4m6!3m5!1s0x479a8334a3fca1b5:0x566dc8fbad116642!8m2!3d47.594406!4d8.677236!16s%2Fg%2F11cjwz7rvs?entry=ttu&g_ep=EgoyMDI2MDkyMy4wIKXMDSoASAFQAw%3D%3D"
-        target="_blank">
+        target="_blank" rel="noopener noreferrer">
         <div class="w-8 h-8 rounded-full bg-neutral-100 flex items-center justify-center">
           <i class="w-4 h-4 text-slate-800" data-lucide="map-pin"></i>
         </div>
@@ -1555,7 +1552,7 @@
       </a>
       <!-- Instagram -->
       <a class="tap-highlight-transparent flex flex-col items-center justify-center py-1 text-slate-700 hover:text-brand-red"
-        href="https://www.instagram.com/meierelektro/" target="_blank">
+        href="https://www.instagram.com/meierelektro/" target="_blank" rel="noopener noreferrer">
         <div class="w-8 h-8 rounded-full bg-neutral-100 flex items-center justify-center">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-slate-800">
@@ -1569,7 +1566,7 @@
 
       <!-- Facebook -->
       <a class="tap-highlight-transparent flex flex-col items-center justify-center py-1 text-slate-700 hover:text-black"
-        href="https://www.facebook.com/people/Meier-Elektro-Andelfingen/61550765318964/" target="_blank">
+        href="https://www.facebook.com/people/Meier-Elektro-Andelfingen/61550765318964/" target="_blank" rel="noopener noreferrer">
         <div class="w-8 h-8 rounded-full bg-neutral-100 flex items-center justify-center">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-slate-800">

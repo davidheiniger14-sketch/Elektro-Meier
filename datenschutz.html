@@ -4,6 +4,10 @@
 <head>
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <!-- Sicherheit: nur eigene Skripte, Styles, Schriften und Bilder (GitHub Pages erlaubt keine eigenen HTTP-Header) -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Datenschutzerklärung | Meier Elektro, 8450 Andelfingen</title>
   <meta name="description" content="Datenschutzerklärung der Meier Elektro, 8450 Andelfingen.">
   <meta name="robots" content="noindex, follow">
@@ -80,10 +84,14 @@
       <section>
         <h2 class="font-display font-extrabold text-xl text-brand-black mb-3">3. Besuch der Webseite (Server-Logfiles)</h2>
         <p>
-          Beim Aufruf unserer Webseite speichert unser Hosting-Anbieter automatisch technische Angaben in sogenannten
+          Unsere Webseite wird über den Dienst GitHub Pages der GitHub, Inc. (USA, eine Tochtergesellschaft der
+          Microsoft Corporation) bereitgestellt. Beim Aufruf unserer Webseite speichert GitHub als unser Hosting-Anbieter
+          automatisch technische Angaben in sogenannten
           Server-Logfiles: IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene Seite, Referrer-URL, verwendeter
           Browser und Betriebssystem. Diese Daten sind für die Auslieferung und Sicherheit der Webseite nötig, werden
           nicht mit anderen Daten zusammengeführt und gelöscht, sobald sie nicht mehr benötigt werden.
+          Weitere Informationen:
+          <a class="font-semibold text-brand-red hover:underline" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer" target="_blank">Datenschutzerklärung von GitHub</a>.
         </p>
       </section>
 
@@ -119,11 +127,9 @@
       <section>
         <h2 class="font-display font-extrabold text-xl text-brand-black mb-3">6. Schriftarten und Symbole</h2>
         <p>
-          Für eine einheitliche Darstellung lädt unsere Startseite die Schriftarten «Inter» und «Plus Jakarta Sans»
-          von Google Fonts (Google Ireland Limited bzw. Google LLC, USA) sowie die Symbol-Bibliothek «Lucide» vom
-          Dienst unpkg.com. Dabei übermittelt Ihr Browser technisch bedingt Ihre IP-Adresse an diese Anbieter. Es
-          werden keine Cookies gesetzt. Weitere Informationen:
-          <a class="font-semibold text-brand-red hover:underline" href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Datenschutzerklärung von Google</a>.
+          Die auf unserer Webseite verwendeten Schriftarten («Inter» und «Plus Jakarta Sans») und Symbole («Lucide»)
+          sind direkt auf unserem eigenen Webserver gespeichert und werden von dort geladen. Es findet dabei keine
+          Verbindung zu Google oder anderen Drittanbietern statt, und es werden keine Cookies gesetzt.
         </p>
       </section>
 
@@ -149,7 +155,7 @@
         <h2 class="font-display font-extrabold text-xl text-brand-black mb-3">9. Weitergabe und Bekanntgabe ins Ausland</h2>
         <p>
           Wir verkaufen keine Personendaten. Wir geben Daten nur an Dritte weiter, soweit es für die genannten Zwecke
-          nötig ist, etwa an unseren Hosting-Anbieter, Formular- oder E-Mail-Dienstleister, Hersteller und Lieferanten
+          nötig ist, etwa an unseren Hosting-Anbieter GitHub, Formular- oder E-Mail-Dienstleister, Hersteller und Lieferanten
           (z. B. für Garantie- oder Reparaturfälle) oder an Behörden, wenn wir gesetzlich dazu verpflichtet sind.
         </p>
         <p class="mt-3">
