@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
- content: ["./*.html", "./src/**/*.{html,js}"], // WICHTIG: Hier sucht Tailwind nach deinen Klassen
+ content: ["./*.html", "./src/**/*.{html,js}", "./js/**/*.js"], // WICHTIG: Hier sucht Tailwind nach deinen Klassen
   theme: {
     extend: {
       fontFamily: {
