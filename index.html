@@ -1269,22 +1269,34 @@
           <p class="text-slate-500 text-xs sm:text-sm mb-6">
             Wir melden uns in der Regel innerhalb eines Arbeitstages bei Ihnen.
           </p>
-          <form action="#" class="space-y-4" method="POST"
-            onsubmit="event.preventDefault(); alert('Vielen Dank für Ihre Anfrage! Wir werden uns schnellstmöglich bei Ihnen melden.');">
+          <!-- Kontaktformular: Versand über Formspree (formspree.io), Logik in js/site.js -->
+          <form id="kontaktForm" action="https://formspree.io/f/mwlodrjp" class="space-y-4" method="POST"
+            novalidate="">
+            <input type="hidden" name="_subject" value="Neue Anfrage über meierelektro.ch" />
+            <input type="hidden" name="_language" value="de" />
+            <!-- Honeypot gegen Spam-Bots: für Menschen unsichtbar, muss leer bleiben -->
+            <div aria-hidden="true" class="absolute -left-[9999px] w-px h-px overflow-hidden">
+              <label for="website">Bitte dieses Feld leer lassen</label>
+              <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off" />
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5"
                   for="vorname">Vorname *</label>
                 <input
                   class="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-yellow focus:border-black bg-white"
-                  id="vorname" placeholder="Hans" required="" type="text" />
+                  id="vorname" name="vorname" autocomplete="given-name" maxlength="60" placeholder="Hans" required=""
+                  type="text" aria-describedby="vorname-error" />
+                <p class="field-error hidden mt-1 text-xs font-semibold text-brand-red" id="vorname-error"></p>
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5"
                   for="nachname">Nachname *</label>
                 <input
                   class="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-yellow focus:border-black bg-white"
-                  id="nachname" placeholder="Muster" required="" type="text" />
+                  id="nachname" name="nachname" autocomplete="family-name" maxlength="60" placeholder="Muster"
+                  required="" type="text" aria-describedby="nachname-error" />
+                <p class="field-error hidden mt-1 text-xs font-semibold text-brand-red" id="nachname-error"></p>
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1293,14 +1305,18 @@
                   Adresse *</label>
                 <input
                   class="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-yellow focus:border-black bg-white"
-                  id="email" placeholder="hans.muster@bluewin.ch" required="" type="email" />
+                  id="email" name="email" autocomplete="email" maxlength="120" placeholder="hans.muster@bluewin.ch"
+                  required="" type="email" aria-describedby="email-error" />
+                <p class="field-error hidden mt-1 text-xs font-semibold text-brand-red" id="email-error"></p>
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5"
                   for="telefon">Telefonnummer *</label>
                 <input
                   class="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-yellow focus:border-black bg-white"
-                  id="telefon" placeholder="079 123 45 67" required="" type="tel" />
+                  id="telefon" name="telefon" autocomplete="tel" maxlength="30" placeholder="079 123 45 67"
+                  required="" type="tel" aria-describedby="telefon-error" />
+                <p class="field-error hidden mt-1 text-xs font-semibold text-brand-red" id="telefon-error"></p>
               </div>
             </div>
             <div>
@@ -1308,7 +1324,7 @@
                 for="bereich">Anliegen / Bereich *</label>
               <select
                 class="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-yellow focus:border-black bg-white text-slate-800 font-medium"
-                id="bereich" required="">
+                id="bereich" name="bereich" required="">
                 <option value="installation">Elektroinstallation (Neu- / Umbau)</option>
                 <option value="laden">Fachgeschäft &amp; Haushaltsgeräte</option>
                 <option value="reparatur">Reparatur- / Kundenservice</option>
@@ -1321,22 +1337,28 @@
                 Nachricht *</label>
               <textarea
                 class="w-full px-3.5 py-2.5 rounded border border-slate-300 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-yellow focus:border-black bg-white"
-                id="nachricht" placeholder="Beschreiben Sie kurz Ihr Projekt oder Ihr Anliegen..." required=""
-                rows="4"></textarea>
+                id="nachricht" name="nachricht" maxlength="3000" placeholder="Beschreiben Sie kurz Ihr Projekt oder Ihr Anliegen..."
+                required="" rows="4" aria-describedby="nachricht-error"></textarea>
+              <p class="field-error hidden mt-1 text-xs font-semibold text-brand-red" id="nachricht-error"></p>
             </div>
-            <div class="flex items-center gap-2 pt-1">
-              <input class="w-4 h-4 rounded border-slate-300 text-brand-red focus:ring-brand-yellow" id="datenschutz"
-                required="" type="checkbox" />
-              <label class="text-xs text-slate-600" for="datenschutz">Ich willige ein, dass meine Angaben zur
-                Kontaktaufnahme verarbeitet werden (siehe <a class="underline hover:text-brand-red"
-                  href="./datenschutz.html" target="_blank">Datenschutzerklärung</a>).</label>
+            <div>
+              <div class="flex items-center gap-2 pt-1">
+                <input class="w-4 h-4 rounded border-slate-300 text-brand-red focus:ring-brand-yellow" id="datenschutz"
+                  name="datenschutz" value="ja" required="" type="checkbox" aria-describedby="datenschutz-error" />
+                <label class="text-xs text-slate-600" for="datenschutz">Ich willige ein, dass meine Angaben zur
+                  Kontaktaufnahme verarbeitet werden (siehe <a class="underline hover:text-brand-red"
+                    href="./datenschutz.html" target="_blank">Datenschutzerklärung</a>).</label>
+              </div>
+              <p class="field-error hidden mt-1 text-xs font-semibold text-brand-red" id="datenschutz-error"></p>
             </div>
-            <button
-              class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded bg-brand-yellow hover:bg-brand-yellowHover text-brand-black font-black text-sm transition duration-150 shadow-xs focus:ring-2 focus:ring-offset-2 focus:ring-brand-yellow"
+            <button id="kontaktSubmit"
+              class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded bg-brand-yellow hover:bg-brand-yellowHover text-brand-black font-black text-sm transition duration-150 shadow-xs focus:ring-2 focus:ring-offset-2 focus:ring-brand-yellow disabled:opacity-60 disabled:cursor-not-allowed"
               type="submit">
-              <span>Nachricht absenden</span>
+              <span id="kontaktSubmitText">Nachricht absenden</span>
               <i class="w-4 h-4 ml-2" data-lucide="send"></i>
             </button>
+            <div id="kontaktStatus" role="status" aria-live="polite"
+              class="hidden rounded border-2 px-4 py-3 text-sm font-semibold"></div>
           </form>
         </div>
       </div>
