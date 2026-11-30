@@ -427,7 +427,7 @@
     return null;
   }
 
-  function karte(post, username) {
+  function karte(post, username, profilbild) {
     var link = sichereUrl(post.permalink, IG_HOSTS) || 'https://www.instagram.com/meierelektro/';
     var bild = bildVon(post);
     if (!bild) return null;
@@ -439,7 +439,16 @@
     a.rel = 'noopener noreferrer';
 
     var kopf = el('div', 'p-3 flex items-center gap-2 border-b border-slate-100 text-xs bg-neutral-50/50');
-    kopf.appendChild(el('div', 'w-6 h-6 rounded-full bg-brand-yellow flex items-center justify-center font-bold text-[10px] text-black border border-black/20', 'ME'));
+    var avatar = el('div', 'w-6 h-6 rounded-full bg-brand-yellow flex items-center justify-center font-bold text-[10px] text-black border border-black/20 overflow-hidden shrink-0', 'ME');
+    if (profilbild) {
+      // Instagram-Profilbild aus dem Feed; lädt es nicht, bleibt der «ME»-Kreis
+      var pb = el('img', 'w-full h-full object-cover');
+      pb.alt = '';
+      pb.referrerPolicy = 'no-referrer';
+      pb.addEventListener('load', function () { avatar.textContent = ''; avatar.appendChild(pb); });
+      pb.src = profilbild;
+    }
+    kopf.appendChild(avatar);
     kopf.appendChild(el('span', 'font-bold text-slate-900', username || 'meierelektro'));
     a.appendChild(kopf);
 
@@ -478,7 +487,8 @@
       // Behold liefert { username, posts: [...] } (neueres Format) oder direkt ein Array (älteres Format)
       var posts = Array.isArray(daten) ? daten : (daten && daten.posts) || [];
       var username = daten && daten.username;
-      var karten = posts.map(function (p) { return karte(p, username); })
+      var profilbild = daten && daten.profilePictureUrl ? sichereUrl(daten.profilePictureUrl, BILD_HOSTS) : null;
+      var karten = posts.map(function (p) { return karte(p, username, profilbild); })
         .filter(Boolean)
         .slice(0, anzahl);
       if (!karten.length) return;
