@@ -782,6 +782,10 @@ input:where([type='file']):focus {
   bottom: -0.5rem;
 }
 
+.-left-\[9999px\] {
+  left: -9999px;
+}
+
 .bottom-0 {
   bottom: 0px;
 }
@@ -1087,6 +1091,10 @@ input:where([type='file']):focus {
 
 .h-full {
   height: 100%;
+}
+
+.h-px {
+  height: 1px;
 }
 
 .max-h-\[90vh\] {
@@ -1488,6 +1496,11 @@ input:where([type='file']):focus {
   border-color: rgb(0 0 0 / 0.2);
 }
 
+.border-brand-red {
+  --tw-border-opacity: 1;
+  border-color: rgb(227 6 19 / var(--tw-border-opacity, 1));
+}
+
 .border-brand-red\/20 {
   border-color: rgb(227 6 19 / 0.2);
 }
@@ -1499,6 +1512,11 @@ input:where([type='file']):focus {
 .border-brand-yellow {
   --tw-border-opacity: 1;
   border-color: rgb(255 230 0 / var(--tw-border-opacity, 1));
+}
+
+.border-green-600 {
+  --tw-border-opacity: 1;
+  border-color: rgb(22 163 74 / var(--tw-border-opacity, 1));
 }
 
 .border-neutral-700 {
@@ -1568,6 +1586,11 @@ input:where([type='file']):focus {
   background-color: rgb(255 230 0 / var(--tw-bg-opacity, 1));
 }
 
+.bg-green-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(240 253 244 / var(--tw-bg-opacity, 1));
+}
+
 .bg-neutral-100 {
   --tw-bg-opacity: 1;
   background-color: rgb(245 245 245 / var(--tw-bg-opacity, 1));
@@ -1603,6 +1626,11 @@ input:where([type='file']):focus {
 .bg-neutral-900 {
   --tw-bg-opacity: 1;
   background-color: rgb(23 23 23 / var(--tw-bg-opacity, 1));
+}
+
+.bg-red-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(254 242 242 / var(--tw-bg-opacity, 1));
 }
 
 .bg-red-50\/20 {
@@ -2000,6 +2028,11 @@ input:where([type='file']):focus {
   color: rgb(255 230 0 / var(--tw-text-opacity, 1));
 }
 
+.text-green-800 {
+  --tw-text-opacity: 1;
+  color: rgb(22 101 52 / var(--tw-text-opacity, 1));
+}
+
 .text-neutral-200 {
   --tw-text-opacity: 1;
   color: rgb(229 229 229 / var(--tw-text-opacity, 1));
@@ -2101,6 +2134,12 @@ input:where([type='file']):focus {
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
 
+.ring-1 {
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+}
+
 .ring-2 {
   --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
   --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
@@ -2121,6 +2160,11 @@ input:where([type='file']):focus {
 .ring-brand-yellow {
   --tw-ring-opacity: 1;
   --tw-ring-color: rgb(255 230 0 / var(--tw-ring-opacity, 1));
+}
+
+.blur {
+  --tw-blur: blur(8px);
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
 }
 
 .filter {
@@ -2440,6 +2484,14 @@ html {
 
 .focus\:ring-offset-2:focus {
   --tw-ring-offset-width: 2px;
+}
+
+.disabled\:cursor-not-allowed:disabled {
+  cursor: not-allowed;
+}
+
+.disabled\:opacity-60:disabled {
+  opacity: 0.6;
 }
 
 .group:focus-within .group-focus-within\:block {

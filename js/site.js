@@ -51,17 +51,6 @@
   }
 
   // ---------------------------------------------------------
-  // Kontaktformular (Platzhalter, bis der Versand eingerichtet ist)
-  // ---------------------------------------------------------
-  var kontaktForm = document.getElementById('kontaktForm');
-  if (kontaktForm) {
-    kontaktForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      alert('Vielen Dank für Ihre Anfrage! Wir werden uns schnellstmöglich bei Ihnen melden.');
-    });
-  }
-
-  // ---------------------------------------------------------
   // Bilder-Diashow im Startbereich
   // ---------------------------------------------------------
   var show = document.getElementById('heroSlideshow');
@@ -259,4 +248,119 @@
   }
   window.addEventListener('hashchange', openFromHash);
   openFromHash();
+})();
+
+// =========================================================
+// Kontaktformular: Eingabeprüfung, Spamschutz & Versand (Formspree)
+// =========================================================
+(function () {
+  'use strict';
+
+  var form = document.getElementById('kontaktForm');
+  if (!form) return;
+
+  var statusBox = document.getElementById('kontaktStatus');
+  var submitBtn = document.getElementById('kontaktSubmit');
+  var submitText = document.getElementById('kontaktSubmitText');
+  var loadedAt = Date.now();
+  var MIN_FILL_MS = 3000; // Bots senden meist sofort ab
+  var FALLBACK_MAIL = 'info@meierelektro.ch';
+  var MAIL_LINK = '<a class="underline" href="mailto:' + FALLBACK_MAIL + '">' + FALLBACK_MAIL + '</a>';
+
+  var STATUS_STYLES = {
+    success: ['border-green-600', 'bg-green-50', 'text-green-800'],
+    error: ['border-brand-red', 'bg-red-50', 'text-brand-red']
+  };
+  var INVALID_CLASSES = ['border-brand-red', 'ring-1', 'ring-brand-red'];
+
+  var rules = {
+    vorname: function (v) { return v.length < 2 ? 'Bitte geben Sie Ihren Vornamen ein.' : ''; },
+    nachname: function (v) { return v.length < 2 ? 'Bitte geben Sie Ihren Nachnamen ein.' : ''; },
+    email: function (v) {
+      if (!v) return 'Bitte geben Sie Ihre E-Mail-Adresse ein.';
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Bitte geben Sie eine gültige E-Mail-Adresse ein.';
+    },
+    telefon: function (v) {
+      if (!v) return 'Bitte geben Sie Ihre Telefonnummer ein.';
+      return /^\+?[0-9\s\/().-]{7,25}$/.test(v) ? '' : 'Bitte geben Sie eine gültige Telefonnummer ein.';
+    },
+    nachricht: function (v) { return v.length < 10 ? 'Bitte beschreiben Sie Ihr Anliegen (mindestens 10 Zeichen).' : ''; },
+    datenschutz: function (v, el) { return el.checked ? '' : 'Bitte bestätigen Sie die Einwilligung zur Datenverarbeitung.'; }
+  };
+  var fieldNames = Object.keys(rules);
+
+  function setFieldError(el, message) {
+    var errorEl = document.getElementById(el.id + '-error');
+    el.setAttribute('aria-invalid', message ? 'true' : 'false');
+    INVALID_CLASSES.forEach(function (c) { el.classList.toggle(c, !!message); });
+    if (errorEl) {
+      errorEl.textContent = message;
+      errorEl.classList.toggle('hidden', !message);
+    }
+  }
+
+  function validateField(name) {
+    var el = form.elements[name];
+    var value = el.type === 'checkbox' ? '' : el.value.trim();
+    var message = rules[name](value, el);
+    setFieldError(el, message);
+    return !message;
+  }
+
+  function showStatus(type, html) {
+    Object.keys(STATUS_STYLES).forEach(function (key) {
+      STATUS_STYLES[key].forEach(function (c) { statusBox.classList.remove(c); });
+    });
+    STATUS_STYLES[type].forEach(function (c) { statusBox.classList.add(c); });
+    statusBox.innerHTML = html;
+    statusBox.classList.remove('hidden');
+  }
+
+  function setSending(sending) {
+    submitBtn.disabled = sending;
+    submitText.textContent = sending ? 'Wird gesendet …' : 'Nachricht absenden';
+  }
+
+  // Fehler live entfernen, sobald korrigiert wird
+  fieldNames.forEach(function (name) {
+    var el = form.elements[name];
+    el.addEventListener(el.type === 'checkbox' ? 'change' : 'blur', function () { validateField(name); });
+    el.addEventListener('input', function () {
+      if (el.getAttribute('aria-invalid') === 'true') validateField(name);
+    });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    statusBox.classList.add('hidden');
+
+    var invalid = fieldNames.filter(function (name) { return !validateField(name); });
+    if (invalid.length) {
+      form.elements[invalid[0]].focus();
+      return;
+    }
+
+    // Spamschutz: Honeypot ausgefüllt oder zu schnell abgeschickt -> stillschweigend verwerfen
+    var honeypot = form.elements['_gotcha'];
+    if ((honeypot && honeypot.value) || Date.now() - loadedAt < MIN_FILL_MS) {
+      form.reset();
+      showStatus('success', 'Vielen Dank für Ihre Anfrage! Wir melden uns schnellstmöglich bei Ihnen.');
+      return;
+    }
+
+    setSending(true);
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { Accept: 'application/json' }
+    }).then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      form.reset();
+      showStatus('success', 'Vielen Dank für Ihre Anfrage! Wir melden uns in der Regel innerhalb eines Arbeitstages bei Ihnen.');
+    }).catch(function () {
+      showStatus('error', 'Leider konnte Ihre Nachricht nicht gesendet werden. Bitte versuchen Sie es später erneut oder schreiben Sie uns an ' + MAIL_LINK + '.');
+    }).then(function () {
+      setSending(false);
+    });
+  });
 })();
