@@ -1,0 +1,262 @@
+// =========================================================
+// Meier Elektro – Interaktionen (für alle Seiten)
+// =========================================================
+(function () {
+  'use strict';
+
+  // Lucide Icons
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
+
+  // Jahr im Footer
+  var yearEl = document.getElementById('currentYear');
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+  }
+
+  // ---------------------------------------------------------
+  // Mobile Navigation
+  // ---------------------------------------------------------
+  var mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  if (mobileMenuBtn && mobileMenu) {
+    mobileMenuBtn.addEventListener('click', function () {
+      var open = mobileMenu.classList.toggle('hidden') === false;
+      mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+      link.addEventListener('click', function () {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // ---------------------------------------------------------
+  // Mobile Anruf-Auswahl (Sticky Bar)
+  // ---------------------------------------------------------
+  var callActionBtn = document.getElementById('callActionBtn');
+  var callDropdown = document.getElementById('callDropdown');
+  if (callActionBtn && callDropdown) {
+    callActionBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      callDropdown.classList.toggle('hidden');
+    });
+    document.addEventListener('click', function (e) {
+      if (!callDropdown.contains(e.target) && !callActionBtn.contains(e.target)) {
+        callDropdown.classList.add('hidden');
+      }
+    });
+  }
+
+  // ---------------------------------------------------------
+  // Kontaktformular (Platzhalter, bis der Versand eingerichtet ist)
+  // ---------------------------------------------------------
+  var kontaktForm = document.getElementById('kontaktForm');
+  if (kontaktForm) {
+    kontaktForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      alert('Vielen Dank für Ihre Anfrage! Wir werden uns schnellstmöglich bei Ihnen melden.');
+    });
+  }
+
+  // ---------------------------------------------------------
+  // Bilder-Diashow im Startbereich
+  // ---------------------------------------------------------
+  var show = document.getElementById('heroSlideshow');
+  if (show) {
+    var slides = Array.prototype.slice.call(show.querySelectorAll('.hero-slide'));
+    var dotsWrap = document.getElementById('heroDots');
+    var current = 0;
+    var timer = null;
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var dots = slides.map(function (_, i) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'w-2 h-2 rounded-full bg-white/50 hover:bg-white transition';
+      dot.setAttribute('aria-label', 'Bild ' + (i + 1) + ' anzeigen');
+      dot.addEventListener('click', function () { goTo(i); restart(); });
+      if (dotsWrap) dotsWrap.appendChild(dot);
+      return dot;
+    });
+
+    function goTo(i) {
+      current = (i + slides.length) % slides.length;
+      slides.forEach(function (slide, idx) {
+        var active = idx === current;
+        slide.classList.toggle('opacity-100', active);
+        slide.classList.toggle('opacity-0', !active);
+        slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+      });
+      dots.forEach(function (dot, idx) {
+        dot.classList.toggle('bg-brand-yellow', idx === current);
+        dot.classList.toggle('bg-white/50', idx !== current);
+      });
+    }
+
+    function restart() {
+      if (timer) clearInterval(timer);
+      if (!reduceMotion && slides.length > 1) {
+        timer = setInterval(function () { goTo(current + 1); }, 5000);
+      }
+    }
+
+    var prev = show.querySelector('.hero-prev');
+    var next = show.querySelector('.hero-next');
+    if (prev) prev.addEventListener('click', function () { goTo(current - 1); restart(); });
+    if (next) next.addEventListener('click', function () { goTo(current + 1); restart(); });
+    show.addEventListener('mouseenter', function () { if (timer) clearInterval(timer); });
+    show.addEventListener('mouseleave', restart);
+
+    goTo(0);
+    restart();
+  }
+
+  // ---------------------------------------------------------
+  // Referenz-Galerie (Modal)
+  // ---------------------------------------------------------
+  var modal = document.getElementById('refModal');
+  if (modal) {
+    var mainImage = document.getElementById('refMainImage');
+    var thumbs = document.getElementById('refThumbs');
+    var titleEl = document.getElementById('refModalTitle');
+    var ortEl = document.getElementById('refModalOrt');
+    var textEl = document.getElementById('refModalText');
+    var closeBtn = document.getElementById('refModalClose');
+    var lastTrigger = null;
+
+    function placeholder(label, small) {
+      var box = document.createElement('div');
+      box.className = 'w-full h-full flex flex-col items-center justify-center gap-1 bg-neutral-100 text-slate-400';
+      box.innerHTML = '<i class="' + (small ? 'w-4 h-4' : 'w-10 h-10') + '" data-lucide="image"></i>' +
+        (small ? '' : '<span class="text-xs font-bold uppercase tracking-widest"></span>');
+      if (!small) box.querySelector('span').textContent = label;
+      return box;
+    }
+
+    function showImage(src, alt) {
+      mainImage.innerHTML = '';
+      if (src) {
+        var img = document.createElement('img');
+        img.src = src;
+        img.alt = alt;
+        img.className = 'w-full h-full object-cover';
+        mainImage.appendChild(img);
+      } else {
+        mainImage.appendChild(placeholder('Foto folgt', false));
+      }
+    }
+
+    function openModal(card) {
+      lastTrigger = card;
+      var title = card.querySelector('.ref-title').textContent.trim();
+      var ort = card.querySelector('.ref-ort').textContent.trim();
+      var text = (card.getAttribute('data-text') || '').trim();
+      var images = (card.getAttribute('data-bilder') || '').split(',')
+        .map(function (s) { return s.trim(); })
+        .filter(Boolean)
+        .slice(0, 4);
+
+      titleEl.textContent = title;
+      ortEl.textContent = ort;
+      textEl.textContent = text || 'Beschreibung folgt.';
+
+      thumbs.innerHTML = '';
+      for (var i = 0; i < 4; i++) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'aspect-square rounded-md overflow-hidden border-2 border-transparent hover:border-brand-yellow focus:outline-none focus:border-brand-yellow transition';
+        btn.setAttribute('aria-label', 'Bild ' + (i + 1));
+        if (images[i]) {
+          var t = document.createElement('img');
+          t.src = images[i];
+          t.alt = '';
+          t.className = 'w-full h-full object-cover';
+          btn.appendChild(t);
+          (function (src, n) {
+            btn.addEventListener('click', function () { showImage(src, title + ' – Bild ' + n); });
+          })(images[i], i + 1);
+        } else {
+          btn.appendChild(placeholder('', true));
+          btn.disabled = true;
+          btn.classList.add('cursor-default');
+        }
+        thumbs.appendChild(btn);
+      }
+      showImage(images[0], title + ' – Bild 1');
+
+      if (window.lucide) window.lucide.createIcons();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+      closeBtn.focus();
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+      if (lastTrigger) lastTrigger.focus();
+    }
+
+    document.querySelectorAll('.ref-card').forEach(function (card) {
+      var hasContent = (card.getAttribute('data-bilder') || '').trim() || (card.getAttribute('data-text') || '').trim();
+      if (!hasContent) {
+        // Noch keine Bilder/Beschreibung hinterlegt: Karte bleibt eine normale Kachel
+        card.disabled = true;
+        card.classList.add('cursor-default');
+        var icon = card.querySelector('[data-lucide="images"], svg.lucide-images');
+        if (icon) icon.remove();
+        return;
+      }
+      card.addEventListener('click', function () { openModal(card); });
+    });
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+  }
+
+  // ---------------------------------------------------------
+  // Karriere-Karten: Anklicken = mehr Infos + hervorheben
+  // ---------------------------------------------------------
+  var OPEN_CLASSES = ['ring-4', 'ring-brand-yellow', 'shadow-xl', '-translate-y-1'];
+
+  function setJob(card, open) {
+    var details = card.querySelector('.job-details');
+    var toggle = card.querySelector('.job-toggle');
+    if (!details) return;
+    details.classList.toggle('hidden', !open);
+    OPEN_CLASSES.forEach(function (c) { card.classList.toggle(c, open); });
+    if (toggle) {
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.querySelector('span').textContent = open ? 'Weniger Infos' : 'Mehr Infos';
+      var icon = toggle.querySelector('svg, i');
+      if (icon) icon.classList.toggle('rotate-180', open);
+    }
+  }
+
+  var jobCards = Array.prototype.slice.call(document.querySelectorAll('.job-card'));
+  jobCards.forEach(function (card) {
+    card.addEventListener('click', function (e) {
+      // Links (z. B. „Jetzt bewerben“) normal funktionieren lassen
+      if (e.target.closest('a')) return;
+      var open = card.querySelector('.job-details').classList.contains('hidden');
+      jobCards.forEach(function (other) { if (other !== card) setJob(other, false); });
+      setJob(card, open);
+    });
+  });
+
+  // Direktlink auf eine Karte (#stellen, #lehre) öffnet sie
+  function openFromHash() {
+    var target = window.location.hash && document.getElementById(window.location.hash.slice(1));
+    if (target && target.classList.contains('job-card')) {
+      jobCards.forEach(function (other) { setJob(other, other === target); });
+    }
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+})();

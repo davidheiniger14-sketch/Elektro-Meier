@@ -59,3 +59,14 @@
   height: 2px;
   background-color: #E30613;
 }
+/* Anker-Sprünge nicht unter dem fixierten Header verstecken */
+html {
+  scroll-padding-top: 9rem;
+}
+/* Dunkles Raster für Platzhalter in der Diashow */
+.swiss-grid-dark {
+  background-size: 32px 32px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
